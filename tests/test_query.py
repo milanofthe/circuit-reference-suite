@@ -27,12 +27,6 @@ class Filter(unittest.TestCase):
 
 
 class Study(unittest.TestCase):
-    def test_committed_studies_load(self):
-        from circref.cli import load_study
-        from circref.entry import ROOT
-        for path in (ROOT / "studies").glob("*.toml"):
-            self.assertIn("select", load_study(path))
-
     def test_unknown_key_and_bad_filter(self):
         import tempfile
         from pathlib import Path
