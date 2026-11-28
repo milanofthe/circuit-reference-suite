@@ -7,6 +7,7 @@ unknowns     nodes plus the branch currents of voltage-defined elements (V, L, E
              per line), without the internal nodes of device models
 r ... other  devices by class (CLASSES)
 models       the compact models of the semiconductor devices (d, q, j, m), as type/level
+vary         the analyses of the circuit that sweep a parameter (circuit.schema.json)
 
 size         tiny < 10 <= small < 100 <= medium < 1000 <= large < 10000 <= xl devices
 linear       every device is linear (R, L, C, coupled L, independent and linear
@@ -149,4 +150,5 @@ def properties(circuit) -> dict:
             "libraries": " ".join(sorted(case.graphs[nl.file].libraries)),
             "generated": nl.size,
             "analyses": " ".join(dict.fromkeys(a["type"] for a in circuit.analyses)),
+            "vary": " ".join(dict.fromkeys(a["type"] for a in circuit.analyses if "vary" in a)),
             **derived(case.graphs[nl.file])}

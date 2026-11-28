@@ -98,6 +98,19 @@ def _output(proc: subprocess.Popen, timeout: float) -> tuple[str, bool]:
     return (bytes(head) + skipped + bytes(end)).decode("latin-1"), timed_out
 
 
+def differences(outputs: list[str], signals: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+    """The outputs ``v(a,b)`` a simulator did not write, from its node voltages."""
+    out = {}
+    for o in outputs:
+        if o in signals or not (o.startswith("v(") and "," in o):
+            continue
+        a, b = o[2:-1].split(",")
+        va, vb = (0 if n == "0" else signals.get(f"v({n})") for n in (a, b))
+        if va is not None and vb is not None:
+            out[o] = va - vb
+    return out
+
+
 def _simulate(ad: Adapter, c: Circuit, text: str, a: dict, deck: Path, keep: Path, k: int,
               timeout: float, memory_gb: float, env: dict, repeats: int) -> dict:
     """One analysis on one simulator: the record, the signals in keep/<k>.npz."""
@@ -142,6 +155,7 @@ def _simulate(ad: Adapter, c: Circuit, text: str, a: dict, deck: Path, keep: Pat
         signals = ad.read(rawfile, a)
     except Exception as e:
         return rec | {"status": "failed", "message": f"output: {type(e).__name__}: {e}"}
+    signals |= differences(c.outputs, signals)
     if a["type"] == "op" and "vary" not in a:           # one point: an axis of its own
         signals = {"op": np.zeros(1)} | {n: v[-1:] for n, v in signals.items() if n[:2] in ("v(", "i(")}
     np.savez_compressed(keep / f"{k}.npz", **signals)

@@ -5,7 +5,7 @@
 
 Comparisons (chained too), ``and``, ``or``, ``not``, ``in`` and ``not in``, numbers,
 strings, tuples and lists of them, and ``glob(column, pattern)``. The columns analyses,
-libraries and models are tuples of words. A comparison with an empty value (a node count
+libraries, models and vary are tuples of words. A comparison with an empty value (a node count
 the netlist does not give) is false. The expression is checked against this grammar
 and evaluated on it, never by ``eval``.
 """
@@ -21,7 +21,7 @@ from functools import lru_cache
 from .entry import ROOT
 
 INDEX = ROOT / "index.csv"
-WORDS = ("analyses", "libraries", "models")
+WORDS = ("analyses", "libraries", "models", "vary")
 COMPARE = {ast.Eq: operator.eq, ast.NotEq: operator.ne, ast.Lt: operator.lt,
            ast.LtE: operator.le, ast.Gt: operator.gt, ast.GtE: operator.ge,
            ast.In: lambda a, b: a in b, ast.NotIn: lambda a, b: a not in b}
