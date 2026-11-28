@@ -19,7 +19,8 @@ for byte and hash-checked. License per case and library.
 ## Layout
 
 ```
-circuits/<name>.toml         a circuit: body netlist, analyses, signals, options
+circuits/<name>.toml         a circuit: body netlist, analyses (op, dc, ac, tran, pss; each over
+                             the values of a parameter with vary), signals, options
 cases/<id>/case.toml         source, files with sha256, netlists and dialects, resolve table
 libraries/<id>/library.toml  model libraries shared by cases (PDK models, Verilog-A)
 sims/<simulator>.sh          builds a simulator, newest release (sims/common.sh)
