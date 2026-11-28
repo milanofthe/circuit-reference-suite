@@ -6,6 +6,17 @@ outputs = [
     "i(l1)",
     "i(l2)",
 ]
-analysis = [
-    { type = "tran", step = 0.0001, stop = 0.025 },
+
+[[analysis]]
+type = "tran"
+step = 0.0001
+stop = 0.025
+
+[analysis.vary]
+instance = "nlcore"
+parameter = "area"
+values = [
+    0.05,
+    0.1,
+    0.15000000000000002,
 ]

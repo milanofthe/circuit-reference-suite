@@ -5,6 +5,17 @@ outputs = [
     "v(1)",
     "v(2)",
 ]
-analysis = [
-    { type = "tran", step = 0.0, stop = 0.001 },
+
+[[analysis]]
+type = "tran"
+step = 0.0
+stop = 0.001
+
+[analysis.vary]
+instance = "l1"
+parameter = "l"
+values = [
+    100.0,
+    200.0,
+    300.0,
 ]

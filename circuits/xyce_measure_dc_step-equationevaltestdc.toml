@@ -11,3 +11,10 @@ type = "dc"
 sweep = [
     { source = "vsrc1", start = 5.0, stop = 1.0, step = -1.0 },
 ]
+
+[analysis.vary]
+instance = "vsrc2"
+values = [
+    2.0,
+    5.0,
+]

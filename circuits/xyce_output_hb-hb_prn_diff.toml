@@ -1,0 +1,11 @@
+title = "Xyce_Regression Output/HB"
+case = "xyce_output_hb"
+source = "hb-prn-diff.cir"
+outputs = [
+    "v(a)",
+    "v(b)",
+    "v(a,b)",
+]
+analysis = [
+    { type = "pss", period = 1e-05, harmonics = 50 },
+]

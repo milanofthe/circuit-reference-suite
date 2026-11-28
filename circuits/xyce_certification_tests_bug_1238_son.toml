@@ -1,0 +1,6 @@
+title = "Xyce_Regression Certification_Tests/BUG_1238_SON"
+case = "xyce_certification_tests_bug_1238_son"
+source = "bug1238-hb.cir"
+analysis = [
+    { type = "pss", period = 0.0001, harmonics = 50 },
+]

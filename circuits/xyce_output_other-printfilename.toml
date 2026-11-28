@@ -1,0 +1,10 @@
+title = "Xyce_Regression Output/Other"
+case = "xyce_output_other"
+source = "printFilename.cir"
+outputs = [
+    "v(1)",
+    "i(v1)",
+]
+analysis = [
+    { type = "pss", period = 0.0001, harmonics = 50 },
+]

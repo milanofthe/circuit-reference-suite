@@ -1,0 +1,18 @@
+title = "Xyce_Regression HB"
+case = "xyce_hb"
+source = "circuit3.cir"
+outputs = [
+    "v(1)",
+    "v(2)",
+    "v(3)",
+    "i(vin)",
+    "i(rb)",
+    "i(rc)",
+    "i(q1)",
+]
+analysis = [
+    { type = "pss", period = 1e-07, harmonics = 50 },
+]
+
+[options]
+method = "gear"

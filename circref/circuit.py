@@ -207,7 +207,36 @@ def spice_analysis(head: str, args: list[str]) -> dict:
         sweeps = [{"source": flags[i], "start": number(flags[i + 1]), "stop": number(flags[i + 2]),
                    "step": number(flags[i + 3])} for i in range(0, len(flags), 4)]
         return {"type": "dc", "sweep": sweeps}
+    if head == "hb":
+        if len(flags) != 1:
+            raise Unsupported(f".hb {' '.join(args)}: more than one tone")
+        return {"type": "pss", "period": 1 / number(flags[0]), "harmonics": HB_HARMONICS}
     raise Unsupported(f".{head}")
+
+
+# Xyce's harmonics of .hb when `.options hbint numfreq` sets none (Reference Guide, HBINT).
+HB_HARMONICS = 10
+
+
+def step_values(args: list[str], text: str) -> dict:
+    """``.step [param] <name> list v1 v2 ...`` or ``.step [param] <name> start stop step``
+    (Xyce, LTspice). ``<instance>:<parameter>`` sweeps an instance's parameter, and the
+    name of an R, C, L or independent source of the deck its principal value."""
+    words = [a for a in args if a.lower() not in ("lin", "param")]
+    if len(words) > 2 and words[1].lower() == "list":
+        values = [number(v) for v in words[2:]]
+    elif len(words) == 4 and "=" not in "".join(words):
+        start, stop, step = (number(w) for w in words[1:])
+        values = [start + k * step for k in range(round((stop - start) / step) + 1)]
+    else:
+        raise Unsupported(f".step {' '.join(args)}")
+    name = words[0].lower()
+    if ":" in name:
+        instance, _, parameter = name.partition(":")
+        return {"instance": instance, "parameter": parameter, "values": values}
+    if name[0] in "rclvi" and re.search(rf"(?im)^\s*{re.escape(name)}\s", text):
+        return {"instance": name, "values": values}
+    return {"param": name, "values": values}
 
 
 def _gnucap_analysis(head: str, args: list[str]) -> dict:
@@ -254,7 +283,8 @@ _SCRIPTED = {"alter", "altermod", "foreach", "repeat", "while", "dowhile", "if",
              "source", "set appendwrite", "mc_source"}
 # What keeps a netlist from being a circuit here. A control script is not: the circuit
 # states its analyses itself.
-BLOCKING = lambda reasons: [r for r in reasons if r not in (".control script", "Verilog-A model")]
+BLOCKING = lambda reasons: [r for r in reasons
+                            if r not in (".control script", "Verilog-A model", "analysis hb")]
 
 
 def _spice_deck(text: str, gnucap: bool, xyce: bool = False) -> tuple[list, list, dict]:
@@ -262,6 +292,8 @@ def _spice_deck(text: str, gnucap: bool, xyce: bool = False) -> tuple[list, list
     control script."""
     analysis = _gnucap_analysis if gnucap else spice_analysis
     analyses, outputs, options = [], [], {}
+    vary, harmonics = None, None
+    deck = text                                         # a print line reuses the name text
     ranks: dict[str, int] = {}                          # Xyce: the group an option came from
     control = False
     for line in lines(text):
@@ -283,9 +315,13 @@ def _spice_deck(text: str, gnucap: bool, xyce: bool = False) -> tuple[list, list
         head, *args = line[1:].split()
         if gnucap and head in _GNUCAP_SCRIPTED:
             raise Unsupported(f"script: .{head}")
-        if head in ("op", "tran", "ac", "dc") or (gnucap and head == "tr"):
+        if head in ("op", "tran", "ac", "dc", "hb") or (gnucap and head == "tr"):
             if (a := analysis(head, args)) not in analyses:
                 analyses.append(a)
+        elif head == "step" and not gnucap:
+            if vary:
+                raise Unsupported("nested .step")
+            vary = step_values(args, deck)
         elif head in ("print", "plot", "probe", "save"):
             text = " ".join(args)
             if gnucap:
@@ -298,6 +334,8 @@ def _spice_deck(text: str, gnucap: bool, xyce: bool = False) -> tuple[list, list
             rank = list(XYCE_OPTIONS).index(group) if group in XYCE_OPTIONS else -1
             for a in args:
                 key, _, value = a.partition("=")
+                if xyce and group == "hbint" and key.lower() == "numfreq":
+                    harmonics = int(number(value))
                 if group:
                     key = XYCE_OPTIONS.get(group, {}).get(key)
                     if ranks.get(key, rank) < rank:
@@ -305,6 +343,8 @@ def _spice_deck(text: str, gnucap: bool, xyce: bool = False) -> tuple[list, list
                     ranks[key] = rank
                 if key in OPTIONS and value:
                     options[key] = _METHODS.get(value, value) if key == "method" else number(value)
+    analyses = [a | ({"harmonics": harmonics} if a["type"] == "pss" and harmonics else {})
+                | ({"vary": vary} if vary else {}) for a in analyses]
     return analyses, outputs, options
 
 

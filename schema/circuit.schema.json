@@ -19,11 +19,15 @@
     },
     "vary": {
       "type": "object",
-      "required": ["param", "values"],
+      "required": ["values"],
+      "oneOf": [{"required": ["param"]}, {"required": ["instance"]}],
+      "dependentRequired": {"parameter": ["instance"]},
       "additionalProperties": false,
-      "description": "the analysis once per value of a parameter: temp, or a .param of the netlist",
+      "description": "the analysis once per value of a circuit parameter (temp, or a .param of the netlist) or of an instance's parameter",
       "properties": {
         "param": {"type": "string"},
+        "instance": {"type": "string", "description": "by name; without parameter its principal value (R, C, L, a source's DC value)"},
+        "parameter": {"type": "string"},
         "values": {"type": "array", "minItems": 1, "items": {"type": "number"}}
       }
     }
@@ -72,7 +76,7 @@
           {"type": "object", "required": ["type", "step", "stop"], "additionalProperties": false,
            "properties": {"type": {"const": "tran"}, "step": {"type": "number"}, "stop": {"type": "number"},
                           "start": {"type": "number"}, "max_step": {"type": "number"},
-                          "uic": {"type": "boolean"}}},
+                          "uic": {"type": "boolean"}, "vary": {"$ref": "#/$defs/vary"}}},
           {"type": "object", "required": ["type", "period", "harmonics"], "additionalProperties": false,
            "description": "periodic steady state of a circuit whose sources repeat with the period: the complex amplitude of every output at each harmonic of 1/period",
            "properties": {"type": {"const": "pss"}, "period": {"type": "number", "exclusiveMinimum": 0},

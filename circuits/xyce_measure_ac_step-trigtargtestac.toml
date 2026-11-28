@@ -8,6 +8,17 @@ outputs = [
     "v(d)",
     "v(e)",
 ]
-analysis = [
-    { type = "ac", sweep = "dec", points = 20, start = 1.0, stop = 1000.0 },
+
+[[analysis]]
+type = "ac"
+sweep = "dec"
+points = 20
+start = 1.0
+stop = 1000.0
+
+[analysis.vary]
+instance = "rl"
+values = [
+    1.0,
+    1.5,
 ]

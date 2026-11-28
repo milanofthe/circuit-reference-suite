@@ -4,6 +4,17 @@ source = "mos6_test1Ref.cir"
 outputs = [
     "v(1)",
 ]
-analysis = [
-    { type = "tran", step = 2e-08, stop = 6e-06 },
+
+[[analysis]]
+type = "tran"
+step = 2e-08
+stop = 6e-06
+
+[analysis.vary]
+instance = "mp1"
+parameter = "l"
+values = [
+    5e-06,
+    1e-05,
+    1.5e-05,
 ]

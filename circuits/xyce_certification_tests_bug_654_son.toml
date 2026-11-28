@@ -10,8 +10,26 @@ outputs = [
 [[analysis]]
 type = "op"
 
+[analysis.vary]
+param = "temp"
+values = [
+    27.0,
+    28.0,
+    29.0,
+    30.0,
+]
+
 [[analysis]]
 type = "dc"
 sweep = [
     { source = "vjunk", start = 1.0, stop = 1.0, step = 1.0 },
+]
+
+[analysis.vary]
+param = "temp"
+values = [
+    27.0,
+    28.0,
+    29.0,
+    30.0,
 ]

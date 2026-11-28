@@ -1,0 +1,15 @@
+title = "Xyce_Regression YLIN"
+case = "xyce_ylin"
+source = "ylin-5port-hbAnalysis.cir"
+outputs = [
+    "v(1)",
+    "v(2)",
+    "v(5)",
+    "v(6)",
+    "v(7)",
+    "v(12)",
+    "i(v1)",
+]
+analysis = [
+    { type = "pss", period = 0.0001, harmonics = 10 },
+]

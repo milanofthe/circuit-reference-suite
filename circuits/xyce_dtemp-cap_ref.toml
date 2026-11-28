@@ -4,8 +4,18 @@ source = "cap_ref.cir"
 outputs = [
     "v(1)",
 ]
-analysis = [
-    { type = "tran", step = 0.0, stop = 0.005 },
+
+[[analysis]]
+type = "tran"
+step = 0.0
+stop = 0.005
+
+[analysis.vary]
+param = "tempparam"
+values = [
+    627.0,
+    727.0,
+    827.0,
 ]
 
 [options]

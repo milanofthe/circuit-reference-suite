@@ -1,0 +1,11 @@
+title = "Xyce_Regression MPDE/RC"
+case = "xyce_mpde_rc"
+source = "simpleRC-hb.cir"
+outputs = [
+    "v(1)",
+    "v(2)",
+    "i(v1)",
+]
+analysis = [
+    { type = "pss", period = 1e-05, harmonics = 11 },
+]

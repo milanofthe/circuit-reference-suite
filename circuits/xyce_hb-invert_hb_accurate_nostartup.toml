@@ -1,0 +1,10 @@
+title = "Xyce_Regression HB"
+case = "xyce_hb"
+source = "invert_hb_accurate_nostartup.cir"
+outputs = [
+    "i(mn1)",
+    "i(mp1)",
+]
+analysis = [
+    { type = "pss", period = 1e-05, harmonics = 200 },
+]

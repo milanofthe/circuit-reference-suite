@@ -14,3 +14,12 @@ type = "dc"
 sweep = [
     { source = "v1", start = 1.0, stop = 2.0, step = 1.0 },
 ]
+
+[analysis.vary]
+param = "doping"
+values = [
+    3000000000000000.0,
+    4000000000000000.0,
+    5000000000000000.0,
+    6000000000000000.0,
+]

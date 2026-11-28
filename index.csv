@@ -1897,6 +1897,7 @@ xyce_certification_tests_bug_1222_son-bug_1222_son_2,xyce_certification_tests_bu
 xyce_certification_tests_bug_1238_son-bug1238_ac,xyce_certification_tests_bug_1238_son,bug1238-ac.cir,xyce,test,GPL-3.0-or-later,,,ac,3,2,4,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_1238_son-bug1238_ac_op,xyce_certification_tests_bug_1238_son,bug1238-ac-op.cir,xyce,test,GPL-3.0-or-later,,,ac op,3,2,4,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_1238_son-bug1320_ac,xyce_certification_tests_bug_1238_son,bug1320-ac.cir,xyce,test,GPL-3.0-or-later,,,ac,6,4,8,2,0,2,0,2,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
+xyce_certification_tests_bug_1238_son,xyce_certification_tests_bug_1238_son,bug1238-hb.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
 xyce_certification_tests_bug_128,xyce_certification_tests_bug_128,bug_128.cir,xyce,test,GPL-3.0-or-later,,,tran,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_1284-bug_1284_baseline,xyce_certification_tests_bug_1284,bug_1284_baseline.cir,xyce,test,GPL-3.0-or-later,,,tran,4,3,6,2,0,0,0,1,0,0,0,0,0,0,0,1,0,0,,true,core,,tiny
 xyce_certification_tests_bug_1284-bug_1284_first,xyce_certification_tests_bug_1284,bug_1284_first.cir,xyce,test,GPL-3.0-or-later,,,tran,4,3,6,2,0,0,0,1,0,0,0,0,0,0,0,1,0,0,,true,core,,tiny
@@ -1981,6 +1982,8 @@ xyce_certification_tests_bug_1822-fbh_hbt_trans,xyce_certification_tests_bug_182
 xyce_certification_tests_bug_1826-linear_simple_global,xyce_certification_tests_bug_1826,linear_simple_global.cir,xyce,test,GPL-3.0-or-later,,,tran,2,1,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_1826-linear_simple_param,xyce_certification_tests_bug_1826,linear_simple_param.cir,xyce,test,GPL-3.0-or-later,,,tran,2,1,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_1847,xyce_certification_tests_bug_1847,bug1847.cir,xyce,test,GPL-3.0-or-later,,,tran,6,3,4,3,2,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
+xyce_certification_tests_bug_1902-largercladder,xyce_certification_tests_bug_1902,largeRCladder.cir,xyce,test,GPL-3.0-or-later,,,pss,20003,10002,10003,10001,10001,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,xl
+xyce_certification_tests_bug_1902-largercladder_belos,xyce_certification_tests_bug_1902,largeRCladder_belos.cir,xyce,test,GPL-3.0-or-later,,,pss,20003,10002,10003,10001,10001,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,xl
 xyce_certification_tests_bug_1922-bug1922,xyce_certification_tests_bug_1922,bug1922.cir,xyce,test,GPL-3.0-or-later,,,tran,6,1,2,1,0,1,1,0,3,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_1922-pspice_netlist,xyce_certification_tests_bug_1922,pspice_netlist.cir,xyce,test,GPL-3.0-or-later,,,tran,6,1,2,1,0,1,1,0,3,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_1946-bug_1946,xyce_certification_tests_bug_1946,bug_1946.cir,xyce,test,GPL-3.0-or-later,,,tran,11,5,10,4,0,4,2,1,0,0,0,0,0,0,0,0,0,0,,true,core,,small
@@ -2073,6 +2076,7 @@ xyce_certification_tests_bug_333_son-bug_333_son_baseline_unpacked,xyce_certific
 xyce_certification_tests_bug_333_son-bug_333_son_restarted,xyce_certification_tests_bug_333_son,bug_333_son_restarted.cir,xyce,test,GPL-3.0-or-later,,,tran,4,3,7,1,0,0,0,2,0,0,0,0,0,0,0,1,0,0,,true,core,,tiny
 xyce_certification_tests_bug_333_son-bug_333_son_restarted_unpacked,xyce_certification_tests_bug_333_son,bug_333_son_restarted_unpacked.cir,xyce,test,GPL-3.0-or-later,,,tran,4,3,7,1,0,0,0,2,0,0,0,0,0,0,0,1,0,0,,true,core,,tiny
 xyce_certification_tests_bug_338_son,xyce_certification_tests_bug_338_son,bug_338.cir,xyce,test,GPL-3.0-or-later,,,tran,3,1,1,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,,true,core,,tiny
+xyce_certification_tests_bug_340,xyce_certification_tests_bug_340,stepRC-hb.cir,xyce,test,GPL-3.0-or-later,,,pss,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,tiny
 xyce_certification_tests_bug_343,xyce_certification_tests_bug_343,bug_343.cir,xyce,test,GPL-3.0-or-later,,,tran,2,1,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_347,xyce_certification_tests_bug_347,diode.cir,xyce,test,GPL-3.0-or-later,,,dc,4,3,5,1,0,0,0,2,0,0,0,1,0,0,0,0,0,0,d,false,core,,tiny
 xyce_certification_tests_bug_352-bug_352a,xyce_certification_tests_bug_352,BUG_352a.cir,xyce,test,GPL-3.0-or-later,,,dc,4,3,5,1,0,0,0,2,0,0,0,1,0,0,0,0,0,0,d,false,core,,tiny
@@ -2109,6 +2113,8 @@ xyce_certification_tests_bug_381-comparator2,xyce_certification_tests_bug_381,co
 xyce_certification_tests_bug_381-comparator3,xyce_certification_tests_bug_381,comparator3.cir,xyce,test,GPL-3.0-or-later,,,tran,22,13,16,0,2,0,0,3,0,0,0,0,0,0,17,0,0,0,nmos/9 pmos/9,false,core,,small
 xyce_certification_tests_bug_386,xyce_certification_tests_bug_386,diode.cir,xyce,test,GPL-3.0-or-later,,,dc,4,3,5,1,0,0,0,2,0,0,0,1,0,0,0,0,0,0,d,false,core,,tiny
 xyce_certification_tests_bug_387,xyce_certification_tests_bug_387,pnp.cir,xyce,test,GPL-3.0-or-later,,,dc,8,7,12,2,0,0,0,5,0,0,0,0,1,0,0,0,0,0,pnp,false,core,,tiny
+xyce_certification_tests_bug_389_son-global_param,xyce_certification_tests_bug_389_son,global_param.cir,xyce,test,GPL-3.0-or-later,,,pss,5,4,6,2,1,1,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,tiny
+xyce_certification_tests_bug_389_son-local_param,xyce_certification_tests_bug_389_son,local_param.cir,xyce,test,GPL-3.0-or-later,,,pss,5,4,6,2,1,1,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,tiny
 xyce_certification_tests_bug_38_son-bug_38_son,xyce_certification_tests_bug_38_son,bug_38_son.cir,xyce,test,GPL-3.0-or-later,,,tran,2,1,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_38_son-bug_38_son_p,xyce_certification_tests_bug_38_son,bug_38_son_p.cir,xyce,test,GPL-3.0-or-later,,,tran,2,1,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_397-diode,xyce_certification_tests_bug_397,diode.cir,xyce,test,GPL-3.0-or-later,,,tran,4,3,5,1,0,0,0,2,0,0,0,1,0,0,0,0,0,0,d,false,core,,tiny
@@ -2122,6 +2128,7 @@ xyce_certification_tests_bug_402_son-bug402spicetempoptions,xyce_certification_t
 xyce_certification_tests_bug_402_son-bug402xycetempoptions,xyce_certification_tests_bug_402_son,bug402XyceTempOptions.cir,xyce,test,GPL-3.0-or-later,,,dc,8,4,6,1,0,0,0,2,1,0,0,4,0,0,0,0,0,0,d d/2,false,core,,tiny
 xyce_certification_tests_bug_407_son-bug_407_ac,xyce_certification_tests_bug_407_son,bug_407_ac.cir,xyce,test,GPL-3.0-or-later,,,ac,4,2,3,2,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_407_son-bug_407_dc,xyce_certification_tests_bug_407_son,bug_407_dc.cir,xyce,test,GPL-3.0-or-later,,,dc,4,2,3,2,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
+xyce_certification_tests_bug_407_son,xyce_certification_tests_bug_407_son,bug_407_hb.cir,xyce,test,GPL-3.0-or-later,,,pss,3,2,3,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
 xyce_certification_tests_bug_40_son,xyce_certification_tests_bug_40_son,bug40.cir,xyce,test,GPL-3.0-or-later,,,tran,14,5,10,4,0,4,5,1,0,0,0,0,0,0,0,0,0,0,,true,core,,small
 xyce_certification_tests_bug_412_son,xyce_certification_tests_bug_412_son,bug412.cir,xyce,test,GPL-3.0-or-later,,,tran,2,1,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_427_son-bug_427,xyce_certification_tests_bug_427_son,bug_427.cir,xyce,test,GPL-3.0-or-later,,,tran,3,2,3,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
@@ -2189,8 +2196,12 @@ xyce_certification_tests_bug_538_son-bug_538_son_3,xyce_certification_tests_bug_
 xyce_certification_tests_bug_538_son-bug_538_son_3_baseline,xyce_certification_tests_bug_538_son,bug_538_son_3_baseline.cir,xyce,test,GPL-3.0-or-later,,,tran,2,1,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_538_son-bug_538_son_4,xyce_certification_tests_bug_538_son,bug_538_son_4.cir,xyce,test,GPL-3.0-or-later,,,ac,17,12,24,0,0,0,0,8,0,8,0,0,1,0,0,0,0,0,npn/504,false,core,,small
 xyce_certification_tests_bug_538_son-bug_538_son_4_baseline,xyce_certification_tests_bug_538_son,bug_538_son_4_baseline.cir,xyce,test,GPL-3.0-or-later,,,ac,17,12,24,0,0,0,0,8,0,8,0,0,1,0,0,0,0,0,npn/504,false,core,,small
+xyce_certification_tests_bug_538_son-bug_538_son_5,xyce_certification_tests_bug_538_son,bug_538_son_5.cir,xyce,test,GPL-3.0-or-later,,,pss,7,4,6,2,1,0,0,2,0,0,0,0,0,0,2,0,0,0,nmos/2 pmos/2,false,specific,analysis hb,tiny
+xyce_certification_tests_bug_538_son-bug_538_son_5_baseline,xyce_certification_tests_bug_538_son,bug_538_son_5_baseline.cir,xyce,test,GPL-3.0-or-later,,,pss,7,4,6,2,1,0,0,2,0,0,0,0,0,0,2,0,0,0,nmos/2 pmos/2,false,specific,analysis hb,tiny
 xyce_certification_tests_bug_538_son-bug_538_son_6,xyce_certification_tests_bug_538_son,bug_538_son_6.cir,xyce,test,GPL-3.0-or-later,,,ac,17,12,24,0,0,0,0,8,0,8,0,0,1,0,0,0,0,0,npn/504,false,core,,small
 xyce_certification_tests_bug_538_son-bug_538_son_6_baseline,xyce_certification_tests_bug_538_son,bug_538_son_6_baseline.cir,xyce,test,GPL-3.0-or-later,,,ac,17,12,24,0,0,0,0,8,0,8,0,0,1,0,0,0,0,0,npn/504,false,core,,small
+xyce_certification_tests_bug_538_son-bug_538_son_7,xyce_certification_tests_bug_538_son,bug_538_son_7.cir,xyce,test,GPL-3.0-or-later,,,pss,7,4,6,2,1,0,0,2,0,0,0,0,0,0,2,0,0,0,nmos/2 pmos/2,false,specific,analysis hb,tiny
+xyce_certification_tests_bug_538_son-bug_538_son_7_baseline,xyce_certification_tests_bug_538_son,bug_538_son_7_baseline.cir,xyce,test,GPL-3.0-or-later,,,pss,7,4,6,2,1,0,0,2,0,0,0,0,0,0,2,0,0,0,nmos/2 pmos/2,false,specific,analysis hb,tiny
 xyce_certification_tests_bug_538_son-bug_538_son_8,xyce_certification_tests_bug_538_son,bug_538_son_8.cir,xyce,test,GPL-3.0-or-later,,,dc,17,12,24,0,0,0,0,8,0,8,0,0,1,0,0,0,0,0,npn/504,false,core,,small
 xyce_certification_tests_bug_538_son-bug_538_son_8_baseline,xyce_certification_tests_bug_538_son,bug_538_son_8_baseline.cir,xyce,test,GPL-3.0-or-later,,,dc,17,12,24,0,0,0,0,8,0,8,0,0,1,0,0,0,0,0,npn/504,false,core,,small
 xyce_certification_tests_bug_546_son-tempcap,xyce_certification_tests_bug_546_son,tempcap.cir,xyce,test,GPL-3.0-or-later,,,tran,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
@@ -2201,6 +2212,8 @@ xyce_certification_tests_bug_54_son-ring51_loca,xyce_certification_tests_bug_54_
 xyce_certification_tests_bug_54_son-ring51_loca_arc,xyce_certification_tests_bug_54_son,ring51_loca_arc.cir,xyce,test,GPL-3.0-or-later,,,dc,110,56,60,0,1,0,0,4,0,0,0,0,0,0,105,0,0,0,nmos/10 pmos/10,false,core,,medium
 xyce_certification_tests_bug_54_son-ring51_loca_defaults,xyce_certification_tests_bug_54_son,ring51_loca_defaults.cir,xyce,test,GPL-3.0-or-later,,,dc,110,56,60,0,1,0,0,4,0,0,0,0,0,0,105,0,0,0,nmos/10 pmos/10,false,core,,medium
 xyce_certification_tests_bug_568,xyce_certification_tests_bug_568,bug_568.cir,xyce,test,GPL-3.0-or-later,,,tran,4,3,6,2,0,0,0,1,0,0,0,0,0,0,0,1,0,0,,true,core,,tiny
+xyce_certification_tests_bug_573_son-common_emitter_hb,xyce_certification_tests_bug_573_son,common_emitter_hb.cir,xyce,test,GPL-3.0-or-later,,,pss op,10,6,8,5,2,0,0,2,0,0,0,0,1,0,0,0,0,0,npn,false,specific,analysis hb,small
+xyce_certification_tests_bug_573_son-common_emitter_hb_contin,xyce_certification_tests_bug_573_son,common_emitter_hb_contin.cir,xyce,test,GPL-3.0-or-later,,,pss op,10,6,8,5,2,0,0,2,0,0,0,0,1,0,0,0,0,0,npn,false,specific,analysis hb,small
 xyce_certification_tests_bug_574,xyce_certification_tests_bug_574,bug_574_mpi.cir,xyce,test,GPL-3.0-or-later,,,tran,9,8,9,8,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_575_son,xyce_certification_tests_bug_575_son,bug575son.cir,xyce,test,GPL-3.0-or-later,,,tran,7,4,8,2,0,3,1,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_577_son,xyce_certification_tests_bug_577_son,bug577son.cir,xyce,test,GPL-3.0-or-later,,,tran,13,3,6,2,0,3,2,0,6,0,0,0,0,0,0,0,0,0,,true,core,,small
@@ -2240,6 +2253,9 @@ xyce_certification_tests_bug_647_son-tempind,xyce_certification_tests_bug_647_so
 xyce_certification_tests_bug_647_son-tempind_modpar,xyce_certification_tests_bug_647_son,tempind_modpar.cir,xyce,test,GPL-3.0-or-later,,,tran,4,3,5,1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,,false,core,,tiny
 xyce_certification_tests_bug_647_son-vdmos,xyce_certification_tests_bug_647_son,vdmos.cir,xyce,test,GPL-3.0-or-later,,,dc,5,4,8,0,0,0,0,4,0,0,0,0,0,0,1,0,0,0,nmos/18,false,core,,tiny
 xyce_certification_tests_bug_647_son-vdmos_modpar,xyce_certification_tests_bug_647_son,vdmos_modpar.cir,xyce,test,GPL-3.0-or-later,,,dc,5,4,8,0,0,0,0,4,0,0,0,0,0,0,1,0,0,0,nmos/18,false,core,,tiny
+xyce_certification_tests_bug_652_son-bug_652a,xyce_certification_tests_bug_652_son,bug_652a.cir,xyce,test,GPL-3.0-or-later,,,pss,6,5,8,2,0,0,0,2,0,1,0,1,0,0,0,0,0,0,d/2,false,specific,analysis hb,tiny
+xyce_certification_tests_bug_652_son-bug_652b,xyce_certification_tests_bug_652_son,bug_652b.cir,xyce,test,GPL-3.0-or-later,,,pss,6,5,8,2,0,0,0,2,0,1,0,1,0,0,0,0,0,0,d/2,false,specific,analysis hb,tiny
+xyce_certification_tests_bug_652_son-bug_652c,xyce_certification_tests_bug_652_son,bug_652c.cir,xyce,test,GPL-3.0-or-later,,,pss,6,5,8,2,0,0,0,2,0,1,0,1,0,0,0,0,0,0,d/2,false,specific,analysis hb,tiny
 xyce_certification_tests_bug_654,xyce_certification_tests_bug_654,macterminator.cir,xyce,test,GPL-3.0-or-later,,,dc,4,3,5,1,0,0,0,2,0,0,0,1,0,0,0,0,0,0,d,false,core,,tiny
 xyce_certification_tests_bug_654_son,xyce_certification_tests_bug_654_son,bug_654.cir,xyce,test,GPL-3.0-or-later,,,op dc,6,3,4,3,0,0,0,1,0,0,2,0,0,0,0,0,0,0,,false,core,,tiny
 xyce_certification_tests_bug_655_son-contline,xyce_certification_tests_bug_655_son,contLine.cir,xyce,test,GPL-3.0-or-later,,,dc,5,3,4,2,0,0,0,1,1,0,0,0,1,0,0,0,0,0,npn,false,core,,tiny
@@ -2274,6 +2290,8 @@ xyce_certification_tests_bug_701_son-ac_files,xyce_certification_tests_bug_701_s
 xyce_certification_tests_bug_701_son-ac_files_csv,xyce_certification_tests_bug_701_son,ac_files_csv.cir,xyce,test,GPL-3.0-or-later,,,op ac,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_701_son-ac_files_fallback,xyce_certification_tests_bug_701_son,ac_files_fallback.cir,xyce,test,GPL-3.0-or-later,,,op ac,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_certification_tests_bug_701_son-ac_files_fallback_csv,xyce_certification_tests_bug_701_son,ac_files_fallback_csv.cir,xyce,test,GPL-3.0-or-later,,,op ac,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
+xyce_certification_tests_bug_701_son-hb_files_csv,xyce_certification_tests_bug_701_son,hb_files_csv.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_certification_tests_bug_701_son-hb_files_fallback_csv,xyce_certification_tests_bug_701_son,hb_files_fallback_csv.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
 xyce_certification_tests_bug_706_son-rc_simple_lib,xyce_certification_tests_bug_706_son,rc_simple_lib.cir,xyce,test,GPL-3.0-or-later,,,tran,6003,3002,3003,3001,3001,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,large
 xyce_certification_tests_bug_706_son-rc_simple_xyce,xyce_certification_tests_bug_706_son,rc_simple_xyce.cir,xyce,test,GPL-3.0-or-later,,,tran,6003,3002,3003,3001,3001,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,large
 xyce_certification_tests_bug_710_son-b3cap,xyce_certification_tests_bug_710_son,b3cap.cir,xyce,test,GPL-3.0-or-later,,,tran,2,1,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,nmos/9,false,core,,tiny
@@ -2343,6 +2361,9 @@ xyce_certification_tests_bug_822-ring51_loca,xyce_certification_tests_bug_822,ri
 xyce_certification_tests_bug_828_son,xyce_certification_tests_bug_828_son,bug_828.cir,xyce,test,GPL-3.0-or-later,,,tran,4,2,3,2,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,false,core,,tiny
 xyce_certification_tests_bug_834-inv,xyce_certification_tests_bug_834,inv.cir,xyce,test,GPL-3.0-or-later,,,tran,7,5,9,0,1,0,0,4,0,0,0,0,0,0,2,0,0,0,nmos/10 pmos/10,false,core,,tiny
 xyce_certification_tests_bug_834-inv_loca,xyce_certification_tests_bug_834,inv_loca.cir,xyce,test,GPL-3.0-or-later,,,tran,7,5,9,0,1,0,0,4,0,0,0,0,0,0,2,0,0,0,nmos/10 pmos/10,false,core,,tiny
+xyce_certification_tests_bug_836_son-src,xyce_certification_tests_bug_836_son,sRC.cir,xyce,test,GPL-3.0-or-later,,,pss,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,tiny
+xyce_certification_tests_bug_836_son-src_prn,xyce_certification_tests_bug_836_son,sRC_prn.cir,xyce,test,GPL-3.0-or-later,,,pss,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,tiny
+xyce_certification_tests_bug_836_son-src_tecp,xyce_certification_tests_bug_836_son,sRC_tecp.cir,xyce,test,GPL-3.0-or-later,,,pss,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,tiny
 xyce_certification_tests_bug_846,xyce_certification_tests_bug_846,ring51_loca.cir,xyce,test,GPL-3.0-or-later,,,tran,110,56,60,0,1,0,0,4,0,0,0,0,0,0,105,0,0,0,nmos/10 pmos/10,false,core,,medium
 xyce_certification_tests_bug_848,xyce_certification_tests_bug_848,topoCheck.cir,xyce,test,GPL-3.0-or-later,,,tran,232,113,115,71,11,0,0,2,0,0,0,8,4,0,136,0,0,0,d nmos/3 pmos/3 pnp,false,core,,medium
 xyce_certification_tests_bug_85_son,xyce_certification_tests_bug_85_son,bug85son.cir,xyce,test,GPL-3.0-or-later,,,tran,2,1,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
@@ -2564,6 +2585,7 @@ xyce_complex_num-test1,xyce_complex_num,test1.cir,xyce,test,GPL-3.0-or-later,,,a
 xyce_complex_num-test2,xyce_complex_num,test2.cir,xyce,test,GPL-3.0-or-later,,,dc,3,1,2,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_complex_num-test3,xyce_complex_num,test3.cir,xyce,test,GPL-3.0-or-later,,,ac,3,1,1,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_complex_num-test4,xyce_complex_num,test4.cir,xyce,test,GPL-3.0-or-later,,,dc,3,1,2,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
+xyce_complex_num,xyce_complex_num,test5.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
 xyce_connectivity,xyce_connectivity,connect.cir,xyce,test,GPL-3.0-or-later,,,tran,141,77,104,46,16,0,0,27,4,8,12,20,8,0,0,0,0,0,d npn,false,core,,medium
 xyce_dakota-opt_rc,xyce_dakota,opt_rc.cir,xyce,test,GPL-3.0-or-later,,,tran,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_dakota-opt_soi,xyce_dakota,opt_soi.cir,xyce,test,GPL-3.0-or-later,,,dc,6,5,10,0,0,0,0,5,0,0,0,0,0,0,1,0,0,0,nmos/10,false,core,,tiny
@@ -2688,6 +2710,7 @@ xyce_gencoupapi-rlc_series_vccs_ac_nogenext,xyce_gencoupapi,rlc_series_vccs_AC_n
 xyce_gencoupapi-rlc_series_vccs_nogenext,xyce_gencoupapi,rlc_series_vccs_nogenext.cir,xyce,test,GPL-3.0-or-later,,,tran,7,5,7,3,1,1,0,1,0,1,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_gencoupapi-vrc,xyce_gencoupapi,VRC.sp,xyce,test,GPL-3.0-or-later,,,tran,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_gencoupapi-vrc_withprint,xyce_gencoupapi,VRC_withprint.sp,xyce,test,GPL-3.0-or-later,,,tran,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
+xyce_gencoupapi,xyce_gencoupapi,rc_hb_nogenext.cir,xyce,test,GPL-3.0-or-later,,,pss,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,tiny
 xyce_globalnode-global,xyce_globalnode,global.cir,xyce,test,GPL-3.0-or-later,,,tran,3,2,3,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_globalnode-global2,xyce_globalnode,global2.cir,xyce,test,GPL-3.0-or-later,,,tran,5,3,5,3,0,0,0,2,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_globalnode-global3,xyce_globalnode,global3.cir,xyce,test,GPL-3.0-or-later,,,tran,10,6,10,6,0,0,0,4,0,0,0,0,0,0,0,0,0,0,,true,core,,small
@@ -2706,14 +2729,33 @@ xyce_gmin_stepping-gstep_minconduct,xyce_gmin_stepping,gstep_minconduct.cir,xyce
 xyce_ground_path,xyce_ground_path,IndPathToGround.cir,xyce,test,GPL-3.0-or-later,,,tran,14,10,16,6,0,4,2,2,0,0,0,0,0,0,0,0,0,0,,true,core,,small
 xyce_gswitch-gswitch,xyce_gswitch,gswitch.cir,xyce,test,GPL-3.0-or-later,,,tran,6,6,8,2,0,0,0,2,1,0,0,0,0,0,0,0,1,0,,false,core,,tiny
 xyce_gswitch-gswitchhyst1,xyce_gswitch,gswitchHyst1.cir,xyce,test,GPL-3.0-or-later,,,tran,3,4,5,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,,false,core,,tiny
+xyce_hb-circuit3,xyce_hb,circuit3.cir,xyce,test,GPL-3.0-or-later,,,pss,5,4,6,2,0,0,0,2,0,0,0,0,1,0,0,0,0,0,npn,false,specific,analysis hb,tiny
+xyce_hb-common_emitter_hb,xyce_hb,common_emitter_hb.cir,xyce,test,GPL-3.0-or-later,,,pss op,10,6,8,5,2,0,0,2,0,0,0,0,1,0,0,0,0,0,npn,false,specific,analysis hb,small
+xyce_hb-common_emitter_hb_basker,xyce_hb,common_emitter_hb_basker.cir,xyce,test,GPL-3.0-or-later,,,pss op,10,6,8,5,2,0,0,2,0,0,0,0,1,0,0,0,0,0,npn,false,specific,analysis hb,small
+xyce_hb-common_emitter_hb_blockbasker,xyce_hb,common_emitter_hb_blockbasker.cir,xyce,test,GPL-3.0-or-later,,,pss op,10,6,8,5,2,0,0,2,0,0,0,0,1,0,0,0,0,0,npn,false,specific,analysis hb,small
+xyce_hb-gilbert_cell_hb,xyce_hb,gilbert_cell_hb.cir,xyce,test,GPL-3.0-or-later,,,pss,20,14,19,8,0,0,0,5,1,0,0,0,6,0,0,0,0,0,npn,false,specific,analysis hb,small
+xyce_hb-gilbert_cell_hb1,xyce_hb,gilbert_cell_hb1.cir,xyce,test,GPL-3.0-or-later,,,pss,20,14,19,8,0,0,0,5,1,0,0,0,6,0,0,0,0,0,npn,false,specific,analysis hb,small
 xyce_hb-gilbert_cell_hbtran,xyce_hb,gilbert_cell_hbTran.cir,xyce,test,GPL-3.0-or-later,,,tran,20,14,19,8,0,0,0,5,1,0,0,0,6,0,0,0,0,0,npn,false,core,,small
 xyce_hb-gilbert_cell_hbtran2,xyce_hb,gilbert_cell_hbTran2.cir,xyce,test,GPL-3.0-or-later,,,tran,20,14,19,8,0,0,0,5,1,0,0,0,6,0,0,0,0,0,npn,false,core,,small
 xyce_hb-gilbert_cell_hbtran_copy1,xyce_hb,gilbert_cell_hbTran_copy1.cir,xyce,test,GPL-3.0-or-later,,,tran,20,14,19,8,0,0,0,5,1,0,0,0,6,0,0,0,0,0,npn,false,core,,small
 xyce_hb-gilbert_cell_hbtran_copy2,xyce_hb,gilbert_cell_hbTran_copy2.cir,xyce,test,GPL-3.0-or-later,,,tran,20,14,19,8,0,0,0,5,1,0,0,0,6,0,0,0,0,0,npn,false,core,,small
 xyce_hb-gilbert_cell_hbtran_copy3,xyce_hb,gilbert_cell_hbTran_copy3.cir,xyce,test,GPL-3.0-or-later,,,tran,20,14,19,8,0,0,0,5,1,0,0,0,6,0,0,0,0,0,npn,false,core,,small
 xyce_hb-gilbert_cell_hbtran_tahb,xyce_hb,gilbert_cell_hbTran_tahb.cir,xyce,test,GPL-3.0-or-later,,,tran,20,14,19,8,0,0,0,5,1,0,0,0,6,0,0,0,0,0,npn,false,core,,small
+xyce_hb-invert_hb,xyce_hb,invert_hb.cir,xyce,test,GPL-3.0-or-later,,,pss,7,4,6,2,1,0,0,2,0,0,0,0,0,0,2,0,0,0,nmos/2 pmos/2,false,specific,analysis hb,tiny
+xyce_hb-invert_hb1,xyce_hb,invert_hb1.cir,xyce,test,GPL-3.0-or-later,,,pss,7,4,6,2,1,0,0,2,0,0,0,0,0,0,2,0,0,0,nmos/2 pmos/2,false,specific,analysis hb,tiny
+xyce_hb-invert_hb_accurate,xyce_hb,invert_hb_accurate.cir,xyce,test,GPL-3.0-or-later,,,pss,7,4,6,2,1,0,0,2,0,0,0,0,0,0,2,0,0,0,nmos/2 pmos/2,false,specific,analysis hb,tiny
+xyce_hb-invert_hb_accurate_nostartup,xyce_hb,invert_hb_accurate_nostartup.cir,xyce,test,GPL-3.0-or-later,,,pss,7,4,6,2,1,0,0,2,0,0,0,0,0,0,2,0,0,0,nmos/2 pmos/2,false,specific,analysis hb,tiny
+xyce_hb-invert_hb_corrected,xyce_hb,invert_hb_corrected.cir,xyce,test,GPL-3.0-or-later,,,pss,7,4,6,2,1,0,0,2,0,0,0,0,0,0,2,0,0,0,nmos/2 pmos/2,false,specific,analysis hb,tiny
+xyce_hb-invert_hb_lapack,xyce_hb,invert_hb_lapack.cir,xyce,test,GPL-3.0-or-later,,,pss,7,4,6,2,1,0,0,2,0,0,0,0,0,0,2,0,0,0,nmos/2 pmos/2,false,specific,analysis hb,tiny
+xyce_hb_rc-lcosc,xyce_hb_rc,lcosc.cir,xyce,test,GPL-3.0-or-later,,,pss,4,1,2,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,,false,specific,analysis hb,tiny
+xyce_hb_rc-lcstart,xyce_hb_rc,lcstart.cir,xyce,test,GPL-3.0-or-later,,,pss,4,1,2,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,,false,specific,analysis hb,tiny
 xyce_hb_rc-simplerc,xyce_hb_rc,simpleRC.cir,xyce,test,GPL-3.0-or-later,,,tran,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_hb_rc-simplerc2,xyce_hb_rc,simpleRC2.cir,xyce,test,GPL-3.0-or-later,,,tran,7,6,11,1,1,0,0,5,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
+xyce_hb_rc-simplerc_hb,xyce_hb_rc,simpleRC-hb.cir,xyce,test,GPL-3.0-or-later,,,pss,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,tiny
+xyce_hb_rc-simplerc_hb1,xyce_hb_rc,simpleRC-hb1.cir,xyce,test,GPL-3.0-or-later,,,pss,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,tiny
+xyce_hb_rc-simplerc_hb2,xyce_hb_rc,simpleRC-hb2.cir,xyce,test,GPL-3.0-or-later,,,pss,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,tiny
+xyce_hb_rc-simplerc_hbic1,xyce_hb_rc,simpleRC-hbIC1.cir,xyce,test,GPL-3.0-or-later,,,pss,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,tiny
+xyce_hb_rc-simplerc_hbtdsamples,xyce_hb_rc,simpleRC-hbTdsamples.cir,xyce,test,GPL-3.0-or-later,,,pss,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,tiny
 xyce_hicum-fgum_ac_npn_full_sh_ac,xyce_hicum,fgum_ac_npn_full_sh_ac.cir,xyce,test,GPL-3.0-or-later,,,ac,38,28,54,0,0,0,0,18,2,16,0,0,2,0,0,0,0,0,npn/234,false,core,,small
 xyce_hicum-fgum_ac_npn_full_sh_dc,xyce_hicum,fgum_ac_npn_full_sh_dc.cir,xyce,test,GPL-3.0-or-later,,,dc,19,14,27,0,0,0,0,9,1,8,0,0,1,0,0,0,0,0,npn/234,false,core,,small
 xyce_hicum-fgum_dc_npn_full_sh,xyce_hicum,fgum_dc_npn_full_sh.cir,xyce,test,GPL-3.0-or-later,,,dc,19,14,27,0,0,0,0,9,1,8,0,0,1,0,0,0,0,0,npn/234,false,core,,small
@@ -3275,6 +3317,7 @@ xyce_mpde-invert1,xyce_mpde,invert1.cir,xyce,test,GPL-3.0-or-later,,,tran,7,4,6,
 xyce_mpde-sandler24,xyce_mpde,sandler24.cir,xyce,test,GPL-3.0-or-later,,,tran,44,25,34,16,2,0,0,9,1,2,3,7,4,0,0,0,0,0,d npn pnp,false,core,,small
 xyce_mpde_forced_oscillator,xyce_mpde_forced_oscillator,forced_oscillator.cir,xyce,test,GPL-3.0-or-later,,,tran,22,13,18,12,2,4,1,1,0,0,0,2,0,0,0,0,0,0,d,false,core,,small
 xyce_mpde_opamp,xyce_mpde_opamp,ccmop.cir,xyce,test,GPL-3.0-or-later,,,dc,65,27,30,2,30,0,0,3,2,0,0,0,0,0,28,0,0,0,nmos/2 pmos/2,false,core,,small
+xyce_mpde_rc-simplerc_hb_cir,xyce_mpde_rc,simpleRC-hb.cir,xyce,test,GPL-3.0-or-later,,,pss,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,tiny
 xyce_mpde_rc,xyce_mpde_rc,simpleRC.cir,xyce,test,GPL-3.0-or-later,,,tran,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_multi_option,xyce_multi_option,multiOptionWarn.cir,xyce,test,GPL-3.0-or-later,,,tran,4,3,5,1,0,0,0,2,0,0,0,1,0,0,0,0,0,0,d,false,core,,tiny
 xyce_multiplicity_factor-bjt_diffpair_spiceman_baseline,xyce_multiplicity_factor,bjt_diffpair_spiceMan_baseline.net,xyce,test,GPL-3.0-or-later,,,tran,20,8,11,5,0,0,0,3,0,0,0,0,12,0,0,0,0,0,npn,false,core,,small
@@ -3357,6 +3400,8 @@ xyce_output_ac-op_step_raw_override_ascii,xyce_output_ac,op-step-raw-override-as
 xyce_output_ac-op_td_prn,xyce_output_ac,op-td-prn.cir,xyce,test,GPL-3.0-or-later,,,op ac,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_output_dasho-ac,xyce_output_dasho,ac.cir,xyce,test,GPL-3.0-or-later,,,ac op,3,2,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_output_dasho-dc,xyce_output_dasho,dc.cir,xyce,test,GPL-3.0-or-later,,,dc,2,1,2,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,false,core,,tiny
+xyce_output_dasho-hb,xyce_output_dasho,hb.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_dasho-hb_fallbacks,xyce_output_dasho,hb-fallbacks.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
 xyce_output_dasho-nooverwrite,xyce_output_dasho,nooverwrite.cir,xyce,test,GPL-3.0-or-later,,,tran,3,2,3,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_output_dasho-pce,xyce_output_dasho,pce.cir,xyce,test,GPL-3.0-or-later,,,dc,3,2,3,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_output_dasho-sparam,xyce_output_dasho,sparam.cir,xyce,test,GPL-3.0-or-later,,,ac,33,,,11,21,0,0,0,0,0,0,0,0,0,0,0,0,1,,false,core,,small
@@ -3385,6 +3430,30 @@ xyce_output_dc-op_prn_nodc,xyce_output_dc,op-prn-nodc.cir,xyce,test,GPL-3.0-or-l
 xyce_output_dc-op_raw_override,xyce_output_dc,op-raw-override.cir,xyce,test,GPL-3.0-or-later,,,dc op,2,1,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_output_dc-op_raw_override_ascii,xyce_output_dc,op-raw-override-ascii.cir,xyce,test,GPL-3.0-or-later,,,dc op,2,1,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_output_dc-op_step_prn_nodc,xyce_output_dc,op-step-prn-nodc.cir,xyce,test,GPL-3.0-or-later,,,op,2,1,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
+xyce_output_hb-hb_csv,xyce_output_hb,hb-csv.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_hb-hb_fd_td_diff_formats,xyce_output_hb,hb-fd-td-diff-formats.cir,xyce,test,GPL-3.0-or-later,,,pss,6,5,8,2,0,0,0,2,0,1,0,1,0,0,0,0,0,0,d/2,false,specific,analysis hb,tiny
+xyce_output_hb-hb_files,xyce_output_hb,hb-files.cir,xyce,test,GPL-3.0-or-later,,,pss,6,5,8,2,0,0,0,2,0,1,0,1,0,0,0,0,0,0,d/2,false,specific,analysis hb,tiny
+xyce_output_hb-hb_files_fd,xyce_output_hb,hb-files-fd.cir,xyce,test,GPL-3.0-or-later,,,pss,6,5,8,2,0,0,0,2,0,1,0,1,0,0,0,0,0,0,d/2,false,specific,analysis hb,tiny
+xyce_output_hb-hb_files_fd_td,xyce_output_hb,hb-files-fd-td.cir,xyce,test,GPL-3.0-or-later,,,pss,6,5,8,2,0,0,0,2,0,1,0,1,0,0,0,0,0,0,d/2,false,specific,analysis hb,tiny
+xyce_output_hb-hb_files_td,xyce_output_hb,hb-files-td.cir,xyce,test,GPL-3.0-or-later,,,pss,6,5,8,2,0,0,0,2,0,1,0,1,0,0,0,0,0,0,d/2,false,specific,analysis hb,tiny
+xyce_output_hb-hb_gnuplot,xyce_output_hb,hb-gnuplot.cir,xyce,test,GPL-3.0-or-later,,,pss,5,3,4,2,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_hb-hb_prn,xyce_output_hb,hb-prn.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_hb-hb_prn_diff,xyce_output_hb,hb-prn-diff.cir,xyce,test,GPL-3.0-or-later,,,pss,3,2,3,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_hb-hb_prn_saveic_startup,xyce_output_hb,hb-prn-saveic-startup.cir,xyce,test,GPL-3.0-or-later,,,pss,2,1,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,tiny
+xyce_output_hb-hb_probe_defaults_to_prn,xyce_output_hb,hb-probe-defaults-to-prn.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_hb-hb_probe_fallback_defaults_to_prn,xyce_output_hb,hb-probe-fallback-defaults-to-prn.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_hb-hb_raw_defaults_to_prn,xyce_output_hb,hb-raw-defaults-to-prn.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_hb-hb_raw_fallback_defaults_to_prn,xyce_output_hb,hb-raw-fallback-defaults-to-prn.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_hb-hb_step_csv,xyce_output_hb,hb-step-csv.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_hb-hb_step_prn,xyce_output_hb,hb-step-prn.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_hb-hb_step_tecplot,xyce_output_hb,hb-step-tecplot.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_hb-hb_td_prn,xyce_output_hb,hb-td-prn.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,3,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,tiny
+xyce_output_hb-hb_tecplot,xyce_output_hb,hb-tecplot.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_hb-op_hb_fd_ordering,xyce_output_hb,op-hb_fd-ordering.cir,xyce,test,GPL-3.0-or-later,,,op pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_hb-op_hb_ic_ordering,xyce_output_hb,op-hb_ic-ordering.cir,xyce,test,GPL-3.0-or-later,,,op pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_hb-op_hb_ordering,xyce_output_hb,op-hb-ordering.cir,xyce,test,GPL-3.0-or-later,,,op pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_hb-op_hb_startup_ordering,xyce_output_hb,op-hb_startup-ordering.cir,xyce,test,GPL-3.0-or-later,,,op pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_hb-op_hb_td_ordering,xyce_output_hb,op-hb_td-ordering.cir,xyce,test,GPL-3.0-or-later,,,op pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
 xyce_output_homotopy-arclengthsimple,xyce_output_homotopy,arclengthSimple.cir,xyce,test,GPL-3.0-or-later,,,dc,2,1,2,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,false,core,,tiny
 xyce_output_homotopy-homotopy_csv,xyce_output_homotopy,homotopy-csv.cir,xyce,test,GPL-3.0-or-later,,,tran,8,6,9,3,1,0,0,3,0,0,0,0,1,0,0,0,0,0,pnp/1,false,core,,tiny
 xyce_output_homotopy-homotopy_gnuplot,xyce_output_homotopy,homotopy-gnuplot.cir,xyce,test,GPL-3.0-or-later,,,dc,2,1,2,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,false,core,,tiny
@@ -3398,7 +3467,10 @@ xyce_output_homotopy-homotopy_step_tecplot,xyce_output_homotopy,homotopy-step-te
 xyce_output_homotopy-homotopy_stepnum_col,xyce_output_homotopy,homotopy-stepnum-col.cir,xyce,test,GPL-3.0-or-later,,,dc,2,1,2,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,false,core,,tiny
 xyce_output_homotopy-homotopy_tecplot,xyce_output_homotopy,homotopy-tecplot.cir,xyce,test,GPL-3.0-or-later,,,tran,8,6,9,3,1,0,0,3,0,0,0,0,1,0,0,0,0,0,pnp/1,false,core,,tiny
 xyce_output_other-blankprint,xyce_output_other,blankPrint.cir,xyce,test,GPL-3.0-or-later,,,tran,6,5,6,5,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
+xyce_output_other-file_extension,xyce_output_other,file-extension.cir,xyce,test,GPL-3.0-or-later,,,pss,2,1,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,tiny
 xyce_output_other-namesfile,xyce_output_other,Namesfile.cir,xyce,test,GPL-3.0-or-later,,,dc,5,4,5,4,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
+xyce_output_other-printexpression,xyce_output_other,printExpression.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
+xyce_output_other-printfilename,xyce_output_other,printFilename.cir,xyce,test,GPL-3.0-or-later,,,pss,4,2,3,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,d,false,specific,analysis hb,tiny
 xyce_output_other-tran_timer,xyce_output_other,tran-timer.cir,xyce,test,GPL-3.0-or-later,,,tran,12,5,8,3,5,1,0,2,0,0,0,0,1,0,0,0,0,0,npn,false,core,,small
 xyce_output_pce-pce_dc_prn,xyce_output_pce,pce-dc-prn.cir,xyce,test,GPL-3.0-or-later,,,dc,3,2,3,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_output_pce-pce_dc_step_prn,xyce_output_pce,pce-dc-step-prn.cir,xyce,test,GPL-3.0-or-later,,,dc,3,2,3,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
@@ -4100,4 +4172,5 @@ xyce_xdm_tspice_independent_sources-ipwl,xyce_xdm_tspice_independent_sources,ipw
 xyce_xdm_tspice_independent_sources-v_sources,xyce_xdm_tspice_independent_sources,v_sources.cir,xyce,test,GPL-3.0-or-later,,,tran,12,8,12,8,0,0,0,4,0,0,0,0,0,0,0,0,0,0,,true,core,,small
 xyce_xdm_tspice_independent_sources-vpwl,xyce_xdm_tspice_independent_sources,vpwl.cir,xyce,test,GPL-3.0-or-later,,,tran,6,4,6,4,0,0,0,2,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
 xyce_xdm_tspice_other_parsing,xyce_xdm_tspice_other_parsing,subckt.cir,xyce,test,GPL-3.0-or-later,,,tran,8,5,7,6,0,0,0,2,0,0,0,0,0,0,0,0,0,0,,true,core,,tiny
+xyce_ylin-ylin_5port_hbanalysis_cir,xyce_ylin,ylin-5port-hbAnalysis.cir,xyce,test,GPL-3.0-or-later,,,pss,33,12,13,11,21,0,0,1,0,0,0,0,0,0,0,0,0,0,,true,specific,analysis hb,small
 xyce_ylin,xyce_ylin,ylin-5port-linAnalysis.cir,xyce,test,GPL-3.0-or-later,,,ac,37,,,11,21,0,0,0,0,0,0,0,0,0,0,0,0,5,,false,core,,small

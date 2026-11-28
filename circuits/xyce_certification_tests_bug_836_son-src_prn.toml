@@ -1,0 +1,13 @@
+title = "Xyce_Regression Certification_Tests/BUG_836_SON"
+case = "xyce_certification_tests_bug_836_son"
+source = "sRC_prn.cir"
+outputs = [
+    "v(1)",
+    "v(2)",
+    "i(c1)",
+    "i(r1)",
+    "i(v1)",
+]
+analysis = [
+    { type = "pss", period = 1e-05, harmonics = 1 },
+]

@@ -1,0 +1,11 @@
+title = "Xyce_Regression Output/HB"
+case = "xyce_output_hb"
+source = "hb-files-fd-td.cir"
+outputs = [
+    "i(vpr2)",
+    "v(node3)",
+    "v(pr1)",
+]
+analysis = [
+    { type = "pss", period = 1e-06, harmonics = 17 },
+]

@@ -1,0 +1,11 @@
+title = "Xyce_Regression GenCoupAPI"
+case = "xyce_gencoupapi"
+source = "rc_hb_nogenext.cir"
+outputs = [
+    "v(1)",
+    "v(2)",
+    "i(v1)",
+]
+analysis = [
+    { type = "pss", period = 0.0001, harmonics = 5 },
+]

@@ -5,6 +5,17 @@ outputs = [
     "v(vin)",
     "v(vout)",
 ]
-analysis = [
-    { type = "tran", step = 1e-08, stop = 1e-06 },
+
+[[analysis]]
+type = "tran"
+step = 1e-08
+stop = 1e-06
+
+[analysis.vary]
+instance = "v1"
+parameter = "freq"
+values = [
+    1000000.0,
+    2000000.0,
+    3000000.0,
 ]

@@ -1,0 +1,10 @@
+title = "Xyce_Regression Output/HB"
+case = "xyce_output_hb"
+source = "op-hb_startup-ordering.cir"
+outputs = [
+    "v(1)",
+]
+analysis = [
+    { type = "op" },
+    { type = "pss", period = 0.0001, harmonics = 10 },
+]

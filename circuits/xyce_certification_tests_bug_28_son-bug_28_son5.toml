@@ -5,6 +5,16 @@ outputs = [
     "v(node1)",
     "v(node6)",
 ]
-analysis = [
-    { type = "tran", step = 0.0, stop = 0.01 },
+
+[[analysis]]
+type = "tran"
+step = 0.0
+stop = 0.01
+
+[analysis.vary]
+param = "scalefac"
+values = [
+    0.5,
+    0.75,
+    1.0,
 ]

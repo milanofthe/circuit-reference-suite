@@ -5,6 +5,17 @@ outputs = [
     "v(b)",
     "i(v1)",
 ]
-analysis = [
-    { type = "ac", sweep = "dec", points = 5, start = 100.0, stop = 1000000.0 },
+
+[[analysis]]
+type = "ac"
+sweep = "dec"
+points = 5
+start = 100.0
+stop = 1000000.0
+
+[analysis.vary]
+instance = "r1"
+values = [
+    0.5,
+    2.0,
 ]

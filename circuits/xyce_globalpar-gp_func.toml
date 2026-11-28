@@ -4,6 +4,17 @@ source = "gp_func.cir"
 outputs = [
     "i(r1)",
 ]
-analysis = [
-    { type = "tran", step = 1e-09, stop = 0.001 },
+
+[[analysis]]
+type = "tran"
+step = 1e-09
+stop = 0.001
+
+[analysis.vary]
+param = "vs"
+values = [
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
 ]

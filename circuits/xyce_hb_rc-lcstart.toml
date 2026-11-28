@@ -1,0 +1,10 @@
+title = "Xyce_Regression HB/RC"
+case = "xyce_hb_rc"
+source = "lcstart.cir"
+outputs = [
+    "v(1)",
+    "i(l1)",
+]
+analysis = [
+    { type = "pss", period = 9.87166831194472e-10, harmonics = 10 },
+]

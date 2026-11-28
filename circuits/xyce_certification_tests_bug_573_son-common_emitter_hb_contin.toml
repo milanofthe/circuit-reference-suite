@@ -1,0 +1,13 @@
+title = "Xyce_Regression Certification_Tests/BUG_573_SON"
+case = "xyce_certification_tests_bug_573_son"
+source = "common_emitter_hb_contin.cir"
+outputs = [
+    "v(ve)",
+    "v(out)",
+    "v(vcc)",
+    "v(1)",
+]
+analysis = [
+    { type = "pss", period = 1e-06, harmonics = 50 },
+    { type = "op" },
+]

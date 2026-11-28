@@ -1,6 +1,17 @@
 title = "neospice tests/circuits"
 case = "neospice_tests_circuits"
 source = "tests/circuits/step_resistor.cir"
-analysis = [
-    { type = "op" },
+
+[[analysis]]
+type = "op"
+
+[analysis.vary]
+instance = "v1"
+values = [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
 ]

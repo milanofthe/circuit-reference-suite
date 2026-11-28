@@ -12,3 +12,12 @@ type = "dc"
 sweep = [
     { source = "vds", start = 0.0, stop = 15.0, step = 1.0 },
 ]
+
+[analysis.vary]
+instance = "vgs"
+values = [
+    0.0,
+    -0.625,
+    -1.25,
+    -1.875,
+]

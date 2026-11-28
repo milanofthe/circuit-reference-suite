@@ -179,15 +179,19 @@ class Ngspice(Adapter):
 
     def deck(self, circuit: Circuit, text: str, analysis: dict, raw: str) -> str:
         """A parameter sweep is a control loop: ``alterparam`` and ``reset`` for a .param,
-        ``option temp`` after the ``reset`` for the temperature; every step appends its plot
-        to the rawfile. ``quit`` ends the run, so that batch mode does not run the circuit
+        ``option temp`` after the ``reset`` for the temperature, ``alter`` for an instance's
+        parameter; every step appends its plot to the rawfile. ``quit`` ends the run, so that batch mode does not run the circuit
         once more and write its rawfile over the loop's."""
         if "vary" not in analysis:
             return super().deck(circuit, text, analysis, raw)
         st = analysis["vary"]
         line = self.analysis({k: v for k, v in analysis.items() if k != "vary"})[1:]
-        change = ["reset", "option temp=$v"] if st["param"] == "temp" else \
-            [f"alterparam {st['param']}=$v", "reset"]
+        if "instance" in st:
+            change = [f"alter {st['instance']} {st.get('parameter', '')} = $v".replace("  ", " ")]
+        elif st["param"] == "temp":
+            change = ["reset", "option temp=$v"]
+        else:
+            change = [f"alterparam {st['param']}=$v", "reset"]
         loop = [".control", f"shell rm -f {raw}", "set filetype=binary", "set appendwrite",
                 "foreach v " + " ".join(_num(v) for v in st["values"]),
                 *(f"  {l}" for l in change + [line, f"write {raw}"]), "end", "quit", ".endc"]
@@ -255,7 +259,9 @@ class Xyce(Adapter):
             lines = [self.analysis(a)]
         if "vary" in analysis:
             v = analysis["vary"]
-            lines.append(f".step {v['param']} list " + " ".join(_num(x) for x in v["values"]))
+            name = ":".join([v["instance"]] + ([v["parameter"]] if "parameter" in v else [])) \
+                if "instance" in v else v["param"]
+            lines.append(f".step {name} list " + " ".join(_num(x) for x in v["values"]))
         return "\n".join(body(text) + self.control(circuit) + lines + [".end", ""])
 
     def argv(self, deck: str, raw: str) -> list[str]:
@@ -438,7 +444,9 @@ class Vacask(Adapter):
         t = a["type"]
         if "vary" in a:                                   # the outer loop of any analysis
             st = a["vary"]
-            target = 'option="temp"' if st["param"] == "temp" else f'variable="{st["param"]}"'
+            target = (f'instance="{st["instance"]}"' + (f' parameter="{st["parameter"]}"' if "parameter" in st else "")
+                      if "instance" in st else
+                      'option="temp"' if st["param"] == "temp" else f'variable="{st["param"]}"')
             control.append(f"sweep vary {target} values=[{', '.join(_num(v) for v in st['values'])}]")
         if t == "op":
             control.append("analysis circref op")

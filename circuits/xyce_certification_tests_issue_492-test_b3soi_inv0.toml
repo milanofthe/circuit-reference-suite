@@ -5,6 +5,16 @@ outputs = [
     "v(in1)",
     "v(out1)",
 ]
-analysis = [
-    { type = "tran", step = 2e-08, stop = 3e-05 },
+
+[[analysis]]
+type = "tran"
+step = 2e-08
+stop = 3e-05
+
+[analysis.vary]
+param = "mval"
+values = [
+    5.0,
+    10.0,
+    20.0,
 ]

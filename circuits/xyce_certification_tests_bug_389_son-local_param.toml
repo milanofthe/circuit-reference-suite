@@ -1,0 +1,13 @@
+title = "Xyce_Regression Certification_Tests/BUG_389_SON"
+case = "xyce_certification_tests_bug_389_son"
+source = "local_param.cir"
+outputs = [
+    "v(1)",
+    "v(1b)",
+]
+analysis = [
+    { type = "pss", period = 1e-06, harmonics = 101 },
+]
+
+[options]
+method = "gear"
