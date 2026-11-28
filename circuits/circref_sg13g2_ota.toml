@@ -34,7 +34,7 @@ stop = 4e-07
 [[analysis]]
 type = "op"
 
-[analysis.step]
+[analysis.vary]
 param = "temp"
 values = [
     -40.0,
@@ -51,7 +51,7 @@ points = 50
 start = 1.0
 stop = 1000000000.0
 
-[analysis.step]
+[analysis.vary]
 param = "temp"
 values = [
     -40.0,

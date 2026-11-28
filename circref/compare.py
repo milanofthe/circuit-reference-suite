@@ -12,7 +12,7 @@ deviation it rests on.
 The error of a run: over the signals it shares with the reference, the largest difference
 on the run's own points (its time steps, its sweep points) to the reference there,
 relative to the reference signal's peak plus a floor. Bounds in bench.toml. An analysis
-with a parameter sweep (``step``) is compared step by step, and its error is the largest.
+with a parameter sweep (``vary``) is compared step by step, and its error is the largest.
 """
 from __future__ import annotations
 
@@ -30,14 +30,14 @@ Run = dict[float | None, Curve]                         # by step value; None: n
 
 
 def _load(out: Path, rec: dict) -> Run:
-    """The signals of a run; a parameter sweep's ``step`` vector splits them by step."""
+    """The signals of a run; a parameter sweep's ``vary`` vector splits them by step."""
     with np.load(out / rec["level"] / rec["simulator"] / rec["circuit"] / f"{rec['analysis']}.npz") as d:
         axis, *names = d.files
         x = np.real(d[axis])
         signals = {n: d[n] for n in names if n[:2] in ("v(", "i(") and len(d[n]) == len(x)}
-        if "step" not in d.files:
+        if "vary" not in d.files:
             return {None: (x, signals)}
-        steps = np.real(d["step"])
+        steps = np.real(d["vary"])
         return {float(v): (x[steps == v], {n: y[steps == v] for n, y in signals.items()})
                 for v in np.unique(steps)}
 

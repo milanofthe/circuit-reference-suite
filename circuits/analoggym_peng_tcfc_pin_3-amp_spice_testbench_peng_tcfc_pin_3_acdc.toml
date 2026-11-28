@@ -29,7 +29,7 @@ points = 10
 start = 0.1
 stop = 1000000000.0
 
-[analysis.step]
+[analysis.vary]
 param = "supply_voltage"
 values = [
     1.6,
