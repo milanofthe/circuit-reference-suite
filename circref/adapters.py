@@ -273,14 +273,15 @@ class Xyce(Adapter):
         ``.HB`` becomes the single-sided amplitude of each harmonic."""
         if analysis["type"] == "pss":
             lines = path.read_text(encoding="latin-1").splitlines()
-            names = lines[0].split(",")
+            # FREQ,Re(V(OUT)),Im(V(OUT)),...: a name may hold a comma, V(OUTP,OUTN)
+            names = re.findall(r"Re\(((?:[^()]|\([^()]*\))*)\)", lines[0])
             table = np.array([[float(x) for x in l.split(",")] for l in lines[1:] if l.strip()])
             k = np.rint(table[:, 0] * analysis["period"])
             keep = k >= 0
             out = {"harmonic": k[keep]}
-            for j in range(1, len(names), 2):
-                c = table[keep, j] + 1j * table[keep, j + 1]
-                out[rawfile.signal_name(names[j][3:-1])] = np.where(k[keep] > 0, 2 * c, c)
+            for j, name in enumerate(names):
+                c = table[keep, 1 + 2 * j] + 1j * table[keep, 2 + 2 * j]
+                out[rawfile.signal_name(name)] = np.where(k[keep] > 0, 2 * c, c)
             return out
         plots = rawfile.read(path.read_bytes())
         if "vary" not in analysis:
