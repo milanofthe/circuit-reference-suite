@@ -1,5 +1,6 @@
 """The comparison's contract: a run is judged on its own points against a reference that
-converged runs agree on; a run off the others is set aside, two that disagree give none."""
+converged runs agree on; a run off the others is set aside, two that disagree give none;
+a parameter sweep is judged step by step."""
 import unittest
 
 import numpy as np
@@ -8,8 +9,9 @@ from circref.compare import C, error, reference
 
 
 def sine(points: int, amplitude: float = 1.0, shift: float = 0.0):
+    """A run without a parameter sweep: its one step, None."""
     t = np.linspace(0, 1e-3, points)
-    return t, {"v(out)": amplitude * np.sin(2 * np.pi * 5e3 * t) + shift}
+    return {None: (t, {"v(out)": amplitude * np.sin(2 * np.pi * 5e3 * t) + shift})}
 
 
 class Compare(unittest.TestCase):
@@ -39,6 +41,13 @@ class Compare(unittest.TestCase):
         info, ref = reference(runs)
         self.assertEqual(info["status"], "disagree")
         self.assertIsNone(ref)
+
+    def test_steps_judged_apart(self):
+        # the same curve on another step is no error; the error is that of the worst step
+        ref = {27.0: sine(20001)[None], 85.0: sine(20001, amplitude=2.0)[None]}
+        run = {27.0: sine(201)[None], 85.0: sine(201, amplitude=2.0, shift=1e-3)[None]}
+        e, _ = error(run, ref)
+        self.assertAlmostEqual(e, 1e-3 / (2 + C["floor"]["v"]), places=9)
 
     def test_not_converged(self):
         runs = {("a", "fine"): sine(2001, shift=1e-2), ("a", "reference"): sine(20001)}
