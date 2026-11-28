@@ -180,7 +180,8 @@ class Ngspice(Adapter):
     def deck(self, circuit: Circuit, text: str, analysis: dict, raw: str) -> str:
         """A parameter sweep is a control loop: ``alterparam`` and ``reset`` for a .param,
         ``option temp`` after the ``reset`` for the temperature; every step appends its plot
-        to the rawfile."""
+        to the rawfile. ``quit`` ends the run, so that batch mode does not run the circuit
+        once more and write its rawfile over the loop's."""
         if "vary" not in analysis:
             return super().deck(circuit, text, analysis, raw)
         st = analysis["vary"]
@@ -189,7 +190,7 @@ class Ngspice(Adapter):
             [f"alterparam {st['param']}=$v", "reset"]
         loop = [".control", f"shell rm -f {raw}", "set filetype=binary", "set appendwrite",
                 "foreach v " + " ".join(_num(v) for v in st["values"]),
-                *(f"  {l}" for l in change + [line, f"write {raw}"]), "end", ".endc"]
+                *(f"  {l}" for l in change + [line, f"write {raw}"]), "end", "quit", ".endc"]
         return "\n".join(body(text) + self.control(circuit) + loop + [".end", ""])
 
     def read(self, path: Path, analysis: dict) -> dict[str, np.ndarray]:
