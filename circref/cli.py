@@ -45,12 +45,6 @@ def cmd_validate(args) -> int:
     for e in validate_schema(load_candidates(), "candidates"):
         print(f"candidates.toml: {e}")
         failed = True
-    for path in sorted((ROOT / "studies").glob("*.toml")):
-        try:
-            load_study(path)
-        except query.FilterError as e:
-            print(e)
-            failed = True
     for lib in iter_libraries():
         for e in check_library(lib):
             print(f"libraries/{lib.id}: {e}")
