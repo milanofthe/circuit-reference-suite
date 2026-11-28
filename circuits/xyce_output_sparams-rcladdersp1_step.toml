@@ -1,6 +1,17 @@
 title = "Xyce_Regression Output/SPARAMS"
 case = "xyce_output_sparams"
 source = "RCladderSP1_step.cir"
-analysis = [
-    { type = "ac", sweep = "lin", points = 11, start = -100000.0, stop = 100000.0 },
+
+[[analysis]]
+type = "ac"
+sweep = "lin"
+points = 11
+start = -100000.0
+stop = 100000.0
+
+[analysis.vary]
+instance = "c1"
+values = [
+    0.01,
+    0.02,
 ]

@@ -16,3 +16,11 @@ type = "dc"
 sweep = [
     { source = "vdd", start = 0.0, stop = 5.0, step = 1.0 },
 ]
+
+[analysis.vary]
+param = "tempparam"
+values = [
+    15.0,
+    25.0,
+    35.0,
+]

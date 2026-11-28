@@ -4,6 +4,17 @@ source = "Level2_Temp_Dep_Breakdown.cir"
 outputs = [
     "v(2)",
 ]
-analysis = [
-    { type = "tran", step = 0.0, stop = 1.0, max_step = 0.1 },
+
+[[analysis]]
+type = "tran"
+step = 0.0
+stop = 1.0
+max_step = 0.1
+
+[analysis.vary]
+param = "temp"
+values = [
+    -55.0,
+    25.0,
+    72.0,
 ]

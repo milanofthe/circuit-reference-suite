@@ -1,0 +1,11 @@
+title = "Xyce_Regression HB"
+case = "xyce_hb"
+source = "gilbert_cell_hb.cir"
+outputs = [
+    "v(6,2)",
+    "v(15,10)",
+    "v(5,3)",
+]
+analysis = [
+    { type = "pss", period = 0.0001, harmonics = 20 },
+]

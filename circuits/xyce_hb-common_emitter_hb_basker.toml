@@ -1,0 +1,11 @@
+title = "Xyce_Regression HB"
+case = "xyce_hb"
+source = "common_emitter_hb_basker.cir"
+outputs = [
+    "v(ve)",
+    "v(out)",
+]
+analysis = [
+    { type = "pss", period = 1e-06, harmonics = 50 },
+    { type = "op" },
+]

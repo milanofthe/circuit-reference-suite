@@ -4,8 +4,19 @@ source = "Level2_Diode_DTEMP.cir"
 outputs = [
     "v(2)",
 ]
-analysis = [
-    { type = "tran", step = 0.0, stop = 1.0, max_step = 0.1 },
+
+[[analysis]]
+type = "tran"
+step = 0.0
+stop = 1.0
+max_step = 0.1
+
+[analysis.vary]
+param = "diodedtemp"
+values = [
+    -82.0,
+    -2.0,
+    45.0,
 ]
 
 [options]

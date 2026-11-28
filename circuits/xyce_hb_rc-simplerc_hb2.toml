@@ -1,0 +1,10 @@
+title = "Xyce_Regression HB/RC"
+case = "xyce_hb_rc"
+source = "simpleRC-hb2.cir"
+outputs = [
+    "v(1)",
+    "v(2)",
+]
+analysis = [
+    { type = "pss", period = 1e-05, harmonics = 21 },
+]

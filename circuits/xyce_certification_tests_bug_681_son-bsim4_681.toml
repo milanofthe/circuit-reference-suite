@@ -13,3 +13,12 @@ sweep = [
     { source = "vds", start = 0.0, stop = 1.21, step = 0.02 },
     { source = "vgs", start = 0.2, stop = 1.21, step = 0.2 },
 ]
+
+[analysis.vary]
+instance = "n1"
+parameter = "toxm"
+values = [
+    1.7e-09,
+    1.8e-09,
+    1.9e-09,
+]

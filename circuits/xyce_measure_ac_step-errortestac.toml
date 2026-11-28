@@ -7,6 +7,17 @@ outputs = [
     "v(2b)",
     "v(3b)",
 ]
-analysis = [
-    { type = "ac", sweep = "lin", points = 27, start = 10.0, stop = 130.0 },
+
+[[analysis]]
+type = "ac"
+sweep = "lin"
+points = 27
+start = 10.0
+stop = 130.0
+
+[analysis.vary]
+instance = "rload2"
+values = [
+    0.2,
+    0.4,
 ]

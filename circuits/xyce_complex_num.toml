@@ -1,0 +1,9 @@
+title = "Xyce_Regression COMPLEX_NUM"
+case = "xyce_complex_num"
+source = "test5.cir"
+outputs = [
+    "v(1)",
+]
+analysis = [
+    { type = "pss", period = 0.0001, harmonics = 50 },
+]

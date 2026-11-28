@@ -8,3 +8,9 @@ sweep = [
     { source = "vbp", start = 0.2, stop = 1.2, step = 0.01 },
     { source = "vcp", start = 1.0, stop = 3.0, step = 1.0 },
 ]
+
+[analysis.vary]
+param = "temp"
+values = [
+    25.0,
+]

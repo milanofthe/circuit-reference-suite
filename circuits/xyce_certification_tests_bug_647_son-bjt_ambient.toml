@@ -5,6 +5,19 @@ outputs = [
     "v(1)",
     "i(v1)",
 ]
-analysis = [
-    { type = "tran", step = 1e-06, stop = 0.8 },
+
+[[analysis]]
+type = "tran"
+step = 1e-06
+stop = 0.8
+
+[analysis.vary]
+param = "temp"
+values = [
+    30.0,
+    31.0,
+    32.0,
+    33.0,
+    34.0,
+    35.0,
 ]

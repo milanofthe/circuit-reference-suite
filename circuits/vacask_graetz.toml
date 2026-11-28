@@ -6,6 +6,7 @@ outputs = [
 ]
 analysis = [
     { type = "tran", step = 1e-06, stop = 1.0, max_step = 1e-06 },
+    { type = "pss", period = 0.02, harmonics = 20 },
 ]
 
 [options]

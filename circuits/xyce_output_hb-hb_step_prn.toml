@@ -1,0 +1,22 @@
+title = "Xyce_Regression Output/HB"
+case = "xyce_output_hb"
+source = "hb-step-prn.cir"
+outputs = [
+    "v(1)",
+    "i(v1)",
+    "i(r1)",
+]
+
+[[analysis]]
+type = "pss"
+period = 0.0001
+harmonics = 50
+
+[analysis.vary]
+instance = "r1"
+parameter = "r"
+values = [
+    500.0,
+    1000.0,
+    1500.0,
+]

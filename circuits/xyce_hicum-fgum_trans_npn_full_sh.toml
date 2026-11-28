@@ -7,8 +7,18 @@ outputs = [
     "i(v_coll)",
     "i(v_base)",
 ]
-analysis = [
-    { type = "tran", step = 0.001, stop = 1.0 },
+
+[[analysis]]
+type = "tran"
+step = 0.001
+stop = 1.0
+
+[analysis.vary]
+instance = "v_coll"
+values = [
+    0.5,
+    1.0,
+    1.5,
 ]
 
 [options]

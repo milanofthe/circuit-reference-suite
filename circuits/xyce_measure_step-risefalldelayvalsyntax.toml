@@ -4,6 +4,17 @@ source = "RiseFallDelayValSyntax.cir"
 outputs = [
     "v(1)",
 ]
-analysis = [
-    { type = "tran", step = 0.0, stop = 0.001, max_step = 1e-05 },
+
+[[analysis]]
+type = "tran"
+step = 0.0
+stop = 0.001
+max_step = 1e-05
+
+[analysis.vary]
+instance = "vs1"
+parameter = "va"
+values = [
+    1.0,
+    2.0,
 ]

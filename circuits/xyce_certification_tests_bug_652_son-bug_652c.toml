@@ -1,0 +1,12 @@
+title = "Xyce_Regression Certification_Tests/BUG_652_SON"
+case = "xyce_certification_tests_bug_652_son"
+source = "bug_652c.cir"
+outputs = [
+    "i(vpr2)",
+    "v(node1)",
+    "v(node3)",
+    "v(pr1)",
+]
+analysis = [
+    { type = "pss", period = 1e-06, harmonics = 17 },
+]

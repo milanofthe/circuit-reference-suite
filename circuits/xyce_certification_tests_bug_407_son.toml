@@ -1,0 +1,9 @@
+title = "Xyce_Regression Certification_Tests/BUG_407_SON"
+case = "xyce_certification_tests_bug_407_son"
+source = "bug_407_hb.cir"
+outputs = [
+    "v(b)",
+]
+analysis = [
+    { type = "pss", period = 1e-05, harmonics = 50 },
+]

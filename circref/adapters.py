@@ -88,11 +88,31 @@ def _num(x: float) -> str:
     return repr(float(x)).replace("e+", "e")
 
 
+def stack(plots: list[rawfile.Plot], a: dict) -> dict[str, np.ndarray]:
+    """The plots of a parameter sweep, one per step, as one table: a swept operating point
+    on the axis ``vary``, any other analysis on its own axis run after run, with a vector
+    ``vary`` that holds each point's value (circref/compare.py)."""
+    values = a["vary"]["values"]
+    if len(plots) != len(values):
+        raise ValueError(f"{len(plots)} plots for {len(values)} steps")
+    names = [n for n in plots[0].signals if all(n in p.signals for p in plots)]
+    if a["type"] == "op":
+        return {"vary": np.array(values, float)} | {
+            n: np.array([p.signals[n][-1] for p in plots]) for n in names if n[:2] in ("v(", "i(")}
+    out = {n: np.concatenate([p.signals[n] for p in plots]) for n in names}
+    out["vary"] = np.concatenate([np.full(len(p.signals[names[0]]), v, float)
+                                  for p, v in zip(plots, values)])
+    return out
+
+
 @dataclass(frozen=True)
 class Adapter:
     name: str
     dialects: tuple[str, ...]           # bodies read as written
     osdi: bool = False                  # loads Verilog-A compiled to OSDI
+    # workflows it runs beside op, dc, ac and tran: "vary" (a parameter sweep of an
+    # analysis), "pss" (periodic steady state); circref/bench.py marks others unsupported
+    workflows: tuple[str, ...] = ()
     timing: str | None = None           # the simulator's own analysis time, seconds
     error: str | None = None            # a line that marks a failed run despite exit 0
     counts: dict[str, str] = field(default_factory=dict)    # name: the pattern of its value in the log
@@ -157,6 +177,30 @@ class Ngspice(Adapter):
     def analysis(self, a: dict) -> str:
         return super().analysis(self.stepped(a))
 
+    def deck(self, circuit: Circuit, text: str, analysis: dict, raw: str) -> str:
+        """A parameter sweep is a control loop: ``alterparam`` and ``reset`` for a .param,
+        ``option temp`` after the ``reset`` for the temperature, ``alter`` for an instance's
+        parameter; every step appends its plot to the rawfile. ``quit`` ends the run, so that batch mode does not run the circuit
+        once more and write its rawfile over the loop's."""
+        if "vary" not in analysis:
+            return super().deck(circuit, text, analysis, raw)
+        st = analysis["vary"]
+        line = self.analysis({k: v for k, v in analysis.items() if k != "vary"})[1:]
+        if "instance" in st:
+            change = [f"alter {st['instance']} {st.get('parameter', '')} = $v".replace("  ", " ")]
+        elif st["param"] == "temp":
+            change = ["reset", "option temp=$v"]
+        else:
+            change = [f"alterparam {st['param']}=$v", "reset"]
+        loop = [".control", f"shell rm -f {raw}", "set filetype=binary", "set appendwrite",
+                "foreach v " + " ".join(_num(v) for v in st["values"]),
+                *(f"  {l}" for l in change + [line, f"write {raw}"]), "end", "quit", ".endc"]
+        return "\n".join(body(text) + self.control(circuit) + loop + [".end", ""])
+
+    def read(self, path: Path, analysis: dict) -> dict[str, np.ndarray]:
+        plots = rawfile.read(path.read_bytes())
+        return stack(plots, analysis) if "vary" in analysis else plots[-1].signals
+
     def control(self, c: Circuit) -> list[str]:
         opts = [f"{k}={v if k == 'method' else _num(v)}" for k, v in c.options.items()]
         lines = [".options acct " + " ".join(opts)]
@@ -200,8 +244,52 @@ class Xyce(Adapter):
                 groups.setdefault(g, []).append(f"{self.NAMES.get(k, k)}={v if k == 'method' else _num(v)}")
         return [f".options {g} " + " ".join(kv) for g, kv in groups.items()]
 
+    def deck(self, circuit: Circuit, text: str, analysis: dict, raw: str) -> str:
+        """A parameter sweep is ``.STEP``; the periodic steady state is ``.HB`` with as many
+        harmonics, printed to ``raw`` as a two-sided spectrum (Xyce writes no rawfile of
+        it)."""
+        a = {k: v for k, v in analysis.items() if k != "vary"}
+        if a["type"] == "pss":
+            if "vary" in analysis:
+                raise NotImplementedError("xyce: a parameter sweep of .HB")
+            # .hb prints node voltages and the currents of sources, not a device's lead current
+            out = " ".join(o for o in circuit.outputs if o[:2] == "v(" or o[2:3] in "vi") or "v(*)"
+            lines = [f".hb {_num(1 / a['period'])}", f".options hbint numfreq={a['harmonics']}",
+                     f".print hb_fd format=csv file={raw} {out}"]
+        else:
+            lines = [self.analysis(a)]
+        if "vary" in analysis:
+            v = analysis["vary"]
+            name = ":".join([v["instance"]] + ([v["parameter"]] if "parameter" in v else [])) \
+                if "instance" in v else v["param"]
+            lines.append(f".step {name} list " + " ".join(_num(x) for x in v["values"]))
+        return "\n".join(body(text) + self.control(circuit) + lines + [".end", ""])
+
     def argv(self, deck: str, raw: str) -> list[str]:
-        return ["Xyce", "-r", raw, deck]
+        return ["sh", "-c", 'if grep -qi "^\\.hb " "$2"; then exec Xyce "$2"; fi; exec Xyce -r "$1" "$2"',
+                "xyce", raw, deck]
+
+    def read(self, path: Path, analysis: dict) -> dict[str, np.ndarray]:
+        """``.STEP`` writes an operating point and the analysis per step; the spectrum of
+        ``.HB`` becomes the single-sided amplitude of each harmonic."""
+        if analysis["type"] == "pss":
+            lines = path.read_text(encoding="latin-1").splitlines()
+            # FREQ,Re(V(OUT)),Im(V(OUT)),...: a name may hold a comma, V(OUTP,OUTN)
+            names = re.findall(r"Re\(((?:[^()]|\([^()]*\))*)\)", lines[0])
+            table = np.array([[float(x) for x in l.split(",")] for l in lines[1:] if l.strip()])
+            k = np.rint(table[:, 0] * analysis["period"])
+            keep = k >= 0
+            out = {"harmonic": k[keep]}
+            for j, name in enumerate(names):
+                c = table[keep, 1 + 2 * j] + 1j * table[keep, 2 + 2 * j]
+                out[rawfile.signal_name(name)] = np.where(k[keep] > 0, 2 * c, c)
+            return out
+        plots = rawfile.read(path.read_bytes())
+        if "vary" not in analysis:
+            return plots[-1].signals
+        if analysis["type"] == "op":                     # a stepped .op: "DC transfer characteristic"
+            return stack(plots, analysis)
+        return stack([q for q in plots if "operating point" not in q.name.lower()], analysis)
 
 
 class Gnucap(Adapter):
@@ -357,8 +445,16 @@ class Vacask(Adapter):
         if c.outputs and all(o[:2] == "v(" and "," not in o for o in c.outputs):
             control.append("save " + " ".join(c.outputs))  # currents: everything is saved
         t = a["type"]
+        if "vary" in a:                                   # the outer loop of any analysis
+            st = a["vary"]
+            target = (f'instance="{st["instance"]}"' + (f' parameter="{st["parameter"]}"' if "parameter" in st else "")
+                      if "instance" in st else
+                      'option="temp"' if st["param"] == "temp" else f'variable="{st["param"]}"')
+            control.append(f"sweep vary {target} values=[{', '.join(_num(v) for v in st['values'])}]")
         if t == "op":
             control.append("analysis circref op")
+        elif t == "pss":
+            control.append(f"analysis circref hb freq=[{_num(1 / a['period'])}] nharm={a['harmonics']}")
         elif t == "dc":
             for k, s in enumerate(reversed(a["sweep"])):          # the last sweep is inner
                 control.append(f'sweep s{k} instance="{s["source"]}" parameter="dc" '
@@ -382,8 +478,18 @@ class Vacask(Adapter):
         return ["sh", "-c", f'vacask -sp -se -qp "$1" && mv circref.raw "$2"', "vacask", deck, raw]
 
     def read(self, path: Path, analysis: dict) -> dict[str, np.ndarray]:
+        """A parameter sweep's values are the vector ``vary`` (the sweep's name); a harmonic
+        balance's axis, the frequency, becomes the harmonic number."""
         signals = Adapter.read(self, path, analysis)
-        return {re.sub(r"^v\((.+)\.flow\(br\)\)$", r"i(\1)", n): v for n, v in signals.items()}
+        signals = {re.sub(r"^v\((.+)\.flow\(br\)\)$", r"i(\1)", n): v for n, v in signals.items()}
+        if "v(vary)" in signals:
+            signals["vary"] = np.real(signals.pop("v(vary)"))
+        if analysis["type"] == "pss":
+            axis = next(iter(signals))
+            signals = {"harmonic": np.rint(np.real(signals.pop(axis)) * analysis["period"])} | signals
+        if analysis["type"] == "op" and "vary" in signals:
+            signals = {"vary": signals.pop("vary")} | signals
+        return signals
 
 
 class Qucsator(Adapter):
@@ -536,17 +642,17 @@ class Spicesharp(Adapter):
 
 
 ADAPTERS = {a.name: a for a in (
-    Ngspice("ngspice", ("ngspice", "spice3"), osdi=True,
+    Ngspice("ngspice", ("ngspice", "spice3"), osdi=True, workflows=("vary",),
             timing=r"Total analysis time \(seconds\)\s*=\s*([\d.eE+-]+)",
             error=r"^Error\b.*|^.*Simulation interrupted.*|^.*no simulations run.*",
             counts={"newton": r"Transient iterations\s*=\s*(\d+)", "points": r"Transient timepoints\s*=\s*(\d+)",
                     "rejected": r"Transient rejected timepoints\s*=\s*(\d+)", "factor_s": r"Transient factor time\s*=\s*([\d.eE+-]+)",
                     "load_s": r"Transient load time\s*=\s*([\d.eE+-]+)"}),
-    Xyce("xyce", ("xyce",), timing=r"Total Simulation Solvers Run Time:\s*([\d.eE+-]+)"),
+    Xyce("xyce", ("xyce",), workflows=("vary", "pss"), timing=r"Total Simulation Solvers Run Time:\s*([\d.eE+-]+)"),
     Gnucap("gnucap", ("gnucap",), error=r"^\s*\^ ?.*|.*can't find.*|.*bad file.*"),
     Wrspice("wrspice", ("wrspice", "spice3"), error=r"^.*Simulation aborted.*|^Error\b.*"),
     Josim("josim", ("josim",)),
-    Vacask("vacask", ("vacask",), osdi=True,
+    Vacask("vacask", ("vacask",), osdi=True, workflows=("vary", "pss"),
            counts={"newton": r"NR solver iterations:\s*(\d+)", "points": r"Accepted timepoints:\s*(\d+)",
                    "rejected": r"Rejected timepoints:\s*(\d+)"}),
     Qucsator("qucsator", ("qucsator",)),

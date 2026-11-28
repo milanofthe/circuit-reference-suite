@@ -14,3 +14,13 @@ type = "dc"
 sweep = [
     { source = "vpos", start = 0.0, stop = 5.0, step = 1.0 },
 ]
+
+[analysis.vary]
+instance = "vbb"
+values = [
+    0.0,
+    -0.5,
+    -1.0,
+    -1.5,
+    -2.0,
+]

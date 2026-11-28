@@ -1,0 +1,23 @@
+title = "Xyce_Regression Certification_Tests/BUG_340"
+case = "xyce_certification_tests_bug_340"
+source = "stepRC-hb.cir"
+outputs = [
+    "v(1)",
+    "v(2)",
+    "i(v1)",
+]
+
+[[analysis]]
+type = "pss"
+period = 1e-05
+harmonics = 5
+
+[analysis.vary]
+instance = "r1"
+values = [
+    1000.0,
+    2000.0,
+    3000.0,
+    4000.0,
+    5000.0,
+]

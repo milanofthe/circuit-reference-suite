@@ -5,8 +5,22 @@ outputs = [
     "i(vmon)",
     "v(3)",
 ]
-analysis = [
-    { type = "tran", step = 0.0, stop = 0.0005 },
+
+[[analysis]]
+type = "tran"
+step = 0.0
+stop = 0.0005
+
+[analysis.vary]
+instance = "dmod"
+parameter = "is"
+values = [
+    1e-13,
+    1.1e-13,
+    1.2e-13,
+    1.3e-13,
+    1.4e-13,
+    1.5000000000000002e-13,
 ]
 
 [options]
