@@ -252,7 +252,8 @@ class Xyce(Adapter):
         if a["type"] == "pss":
             if "vary" in analysis:
                 raise NotImplementedError("xyce: a parameter sweep of .HB")
-            out = " ".join(circuit.outputs) or "v(*)"
+            # .hb prints node voltages and the currents of sources, not a device's lead current
+            out = " ".join(o for o in circuit.outputs if o[:2] == "v(" or o[2:3] in "vi") or "v(*)"
             lines = [f".hb {_num(1 / a['period'])}", f".options hbint numfreq={a['harmonics']}",
                      f".print hb_fd format=csv file={raw} {out}"]
         else:
