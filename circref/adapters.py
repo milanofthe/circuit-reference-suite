@@ -240,8 +240,47 @@ class Xyce(Adapter):
                 groups.setdefault(g, []).append(f"{self.NAMES.get(k, k)}={v if k == 'method' else _num(v)}")
         return [f".options {g} " + " ".join(kv) for g, kv in groups.items()]
 
+    def deck(self, circuit: Circuit, text: str, analysis: dict, raw: str) -> str:
+        """A parameter sweep is ``.STEP``; the periodic steady state is ``.HB`` with as many
+        harmonics, printed to ``raw`` as a two-sided spectrum (Xyce writes no rawfile of
+        it)."""
+        a = {k: v for k, v in analysis.items() if k != "vary"}
+        if a["type"] == "pss":
+            if "vary" in analysis:
+                raise NotImplementedError("xyce: a parameter sweep of .HB")
+            out = " ".join(circuit.outputs) or "v(*)"
+            lines = [f".hb {_num(1 / a['period'])}", f".options hbint numfreq={a['harmonics']}",
+                     f".print hb_fd format=csv file={raw} {out}"]
+        else:
+            lines = [self.analysis(a)]
+        if "vary" in analysis:
+            v = analysis["vary"]
+            lines.append(f".step {v['param']} list " + " ".join(_num(x) for x in v["values"]))
+        return "\n".join(body(text) + self.control(circuit) + lines + [".end", ""])
+
     def argv(self, deck: str, raw: str) -> list[str]:
-        return ["Xyce", "-r", raw, deck]
+        return ["sh", "-c", 'if grep -qi "^\\.hb " "$2"; then exec Xyce "$2"; fi; exec Xyce -r "$1" "$2"',
+                "xyce", raw, deck]
+
+    def read(self, path: Path, analysis: dict) -> dict[str, np.ndarray]:
+        """``.STEP`` writes an operating point and the analysis per step; the spectrum of
+        ``.HB`` becomes the single-sided amplitude of each harmonic."""
+        if analysis["type"] == "pss":
+            lines = path.read_text(encoding="latin-1").splitlines()
+            names = lines[0].split(",")
+            table = np.array([[float(x) for x in l.split(",")] for l in lines[1:] if l.strip()])
+            k = np.rint(table[:, 0] * analysis["period"])
+            keep = k >= 0
+            out = {"harmonic": k[keep]}
+            for j in range(1, len(names), 2):
+                c = table[keep, j] + 1j * table[keep, j + 1]
+                out[rawfile.signal_name(names[j][3:-1])] = np.where(k[keep] > 0, 2 * c, c)
+            return out
+        plots = rawfile.read(path.read_bytes())
+        if "vary" not in analysis:
+            return plots[-1].signals
+        op = analysis["type"] == "op"
+        return stack([q for q in plots if ("operating point" in q.name.lower()) == op], analysis)
 
 
 class Gnucap(Adapter):
@@ -598,7 +637,7 @@ ADAPTERS = {a.name: a for a in (
             counts={"newton": r"Transient iterations\s*=\s*(\d+)", "points": r"Transient timepoints\s*=\s*(\d+)",
                     "rejected": r"Transient rejected timepoints\s*=\s*(\d+)", "factor_s": r"Transient factor time\s*=\s*([\d.eE+-]+)",
                     "load_s": r"Transient load time\s*=\s*([\d.eE+-]+)"}),
-    Xyce("xyce", ("xyce",), timing=r"Total Simulation Solvers Run Time:\s*([\d.eE+-]+)"),
+    Xyce("xyce", ("xyce",), workflows=("vary", "pss"), timing=r"Total Simulation Solvers Run Time:\s*([\d.eE+-]+)"),
     Gnucap("gnucap", ("gnucap",), error=r"^\s*\^ ?.*|.*can't find.*|.*bad file.*"),
     Wrspice("wrspice", ("wrspice", "spice3"), error=r"^.*Simulation aborted.*|^Error\b.*"),
     Josim("josim", ("josim",)),
