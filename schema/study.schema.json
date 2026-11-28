@@ -16,7 +16,7 @@
       "properties": {
         "simulators": {"type": "array", "items": {"type": "string"}, "minItems": 1},
         "levels": {"type": "array", "items": {"type": "string"}, "minItems": 1},
-        "types": {"type": "array", "items": {"enum": ["op", "dc", "ac", "tran"]}},
+        "types": {"type": "array", "items": {"enum": ["op", "dc", "ac", "tran", "pss"]}},
         "repeats": {"type": "integer", "minimum": 1},
         "timeout": {"type": "number", "exclusiveMinimum": 0},
         "memory": {"type": "number", "exclusiveMinimum": 0},

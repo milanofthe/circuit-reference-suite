@@ -16,6 +16,16 @@
         "source": {"type": "string", "description": "independent source swept, by instance name"},
         "start": {"type": "number"}, "stop": {"type": "number"}, "step": {"type": "number"}
       }
+    },
+    "step": {
+      "type": "object",
+      "required": ["param", "values"],
+      "additionalProperties": false,
+      "description": "the analysis once per value of a parameter: temp, or a .param of the netlist",
+      "properties": {
+        "param": {"type": "string"},
+        "values": {"type": "array", "minItems": 1, "items": {"type": "number"}}
+      }
     }
   },
   "properties": {
@@ -49,18 +59,25 @@
       "items": {
         "oneOf": [
           {"type": "object", "required": ["type"], "additionalProperties": false,
-           "properties": {"type": {"const": "op"}}},
+           "properties": {"type": {"const": "op"}, "step": {"$ref": "#/$defs/step"}}},
           {"type": "object", "required": ["type", "sweep"], "additionalProperties": false,
            "properties": {"type": {"const": "dc"},
-                          "sweep": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"$ref": "#/$defs/sweep"}}}},
+                          "sweep": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"$ref": "#/$defs/sweep"}},
+                          "step": {"$ref": "#/$defs/step"}}},
           {"type": "object", "required": ["type", "sweep", "points", "start", "stop"], "additionalProperties": false,
            "properties": {"type": {"const": "ac"}, "sweep": {"enum": ["dec", "oct", "lin"]},
                           "points": {"type": "integer", "minimum": 1},
-                          "start": {"type": "number"}, "stop": {"type": "number"}}},
+                          "start": {"type": "number"}, "stop": {"type": "number"},
+                          "step": {"$ref": "#/$defs/step"}}},
           {"type": "object", "required": ["type", "step", "stop"], "additionalProperties": false,
            "properties": {"type": {"const": "tran"}, "step": {"type": "number"}, "stop": {"type": "number"},
                           "start": {"type": "number"}, "max_step": {"type": "number"},
-                          "uic": {"type": "boolean"}}}
+                          "uic": {"type": "boolean"}}},
+          {"type": "object", "required": ["type", "period", "harmonics"], "additionalProperties": false,
+           "description": "periodic steady state of a circuit whose sources repeat with the period: the complex amplitude of every output at each harmonic of 1/period",
+           "properties": {"type": {"const": "pss"}, "period": {"type": "number", "exclusiveMinimum": 0},
+                          "harmonics": {"type": "integer", "minimum": 1},
+                          "step": {"$ref": "#/$defs/step"}}}
         ]
       }
     }

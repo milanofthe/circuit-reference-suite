@@ -11,7 +11,8 @@ deviation it rests on.
 
 The error of a run: over the signals it shares with the reference, the largest difference
 on the run's own points (its time steps, its sweep points) to the reference there,
-relative to the reference signal's peak plus a floor. Bounds in bench.toml.
+relative to the reference signal's peak plus a floor. Bounds in bench.toml. An analysis
+with a parameter sweep (``step``) is compared step by step, and its error is the largest.
 """
 from __future__ import annotations
 
@@ -24,14 +25,21 @@ import numpy as np
 from .bench import CONFIG
 
 C = CONFIG["compare"]
-Run = tuple[np.ndarray, dict[str, np.ndarray]]          # axis, signals on it
+Curve = tuple[np.ndarray, dict[str, np.ndarray]]        # axis, signals on it
+Run = dict[float | None, Curve]                         # by step value; None: no step
 
 
 def _load(out: Path, rec: dict) -> Run:
+    """The signals of a run; a parameter sweep's ``step`` vector splits them by step."""
     with np.load(out / rec["level"] / rec["simulator"] / rec["circuit"] / f"{rec['analysis']}.npz") as d:
         axis, *names = d.files
-        return np.real(d[axis]), {n: d[n] for n in names
-                                  if n[:2] in ("v(", "i(") and len(d[n]) == len(d[axis])}
+        x = np.real(d[axis])
+        signals = {n: d[n] for n in names if n[:2] in ("v(", "i(") and len(d[n]) == len(x)}
+        if "step" not in d.files:
+            return {None: (x, signals)}
+        steps = np.real(d["step"])
+        return {float(v): (x[steps == v], {n: y[steps == v] for n, y in signals.items()})
+                for v in np.unique(steps)}
 
 
 def _on(ax: np.ndarray, y: np.ndarray, x: np.ndarray) -> np.ndarray | None:
@@ -48,7 +56,13 @@ def _on(ax: np.ndarray, y: np.ndarray, x: np.ndarray) -> np.ndarray | None:
 
 
 def error(run: Run, ref: Run) -> tuple[float, str] | None:
-    """(largest relative difference of ``run`` to ``ref``, the signal it is on)."""
+    """(largest relative difference of ``run`` to ``ref`` over the steps both have, the
+    signal it is on)."""
+    found = [e for k in run.keys() & ref.keys() if (e := _error(run[k], ref[k]))]
+    return max(found) if found else None
+
+
+def _error(run: Curve, ref: Curve) -> tuple[float, str] | None:
     (xr, yr), (xf, yf) = run, ref
     inside = (xr >= xf.min()) & (xr <= xf.max())
     worst = None
@@ -63,7 +77,14 @@ def error(run: Run, ref: Run) -> tuple[float, str] | None:
 
 
 def _median(runs: dict[str, Run]) -> Run | None:
-    """The median of runs on the axis of the one with the most points, over their shared signals."""
+    """The median of runs, step by step, over the steps all of them have."""
+    steps = set.intersection(*(set(r) for r in runs.values()))
+    med = {k: m for k in steps if (m := _median_curve({s: r[k] for s, r in runs.items()}))}
+    return med or None
+
+
+def _median_curve(runs: dict[str, Curve]) -> Curve | None:
+    """The median of curves on the axis of the one with the most points, over their shared signals."""
     x = max(runs.values(), key=lambda r: len(r[0]))[0]
     shared = set.intersection(*(set(y) for _, y in runs.values()))
     med = {}

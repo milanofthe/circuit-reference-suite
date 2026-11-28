@@ -21,3 +21,20 @@ sweep = "dec"
 points = 10
 start = 0.1
 stop = 1000000000.0
+
+[[analysis]]
+type = "ac"
+sweep = "dec"
+points = 10
+start = 0.1
+stop = 1000000000.0
+
+[analysis.step]
+param = "supply_voltage"
+values = [
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+]

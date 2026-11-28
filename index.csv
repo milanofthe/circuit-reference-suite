@@ -71,11 +71,11 @@ analoggym_tan_clia_pin_3-amp_spice_testbench_tan_clia_pin_3_acdc,analoggym_tan_c
 analoggym_tan_clia_pin_3-amp_spice_testbench_tan_clia_pin_3_tran,analoggym_tan_clia_pin_3,amp_spice_testbench/Tan_CLIA_Pin_3_Tran.cir,ngspice,opamp,BSD-3-Clause,analoggym_sky130,,tran,33,18,21,1,3,0,0,3,1,0,0,0,0,0,25,0,0,0,nmos/54 pmos/54,false,specific,.control script,small
 analoggym_yan_az_pin_3-amp_spice_testbench_yan_az_pin_3_acdc,analoggym_yan_az_pin_3,amp_spice_testbench/Yan_AZ_Pin_3_ACDC.cir,ngspice,opamp,BSD-3-Clause,analoggym_sky130,,dc ac,152,81,92,15,16,1,0,10,5,0,0,0,0,0,105,0,0,0,nmos/54 pmos/54,false,specific,.control script,medium
 analoggym_yan_az_pin_3-amp_spice_testbench_yan_az_pin_3_tran,analoggym_yan_az_pin_3,amp_spice_testbench/Yan_AZ_Pin_3_Tran.cir,ngspice,opamp,BSD-3-Clause,analoggym_sky130,,tran,31,17,20,3,3,0,0,3,1,0,0,0,0,0,21,0,0,0,nmos/54 pmos/54,false,specific,.control script,small
-circref_sg13g2_buck,circref_sg13g2_buck,buck.cir,ngspice,power,MIT,ihp_sg13g2,,op tran,10,6,10,2,2,1,0,3,0,0,0,0,0,0,2,0,0,0,psp103va/103.6,false,veriloga,Verilog-A model,small
+circref_sg13g2_buck,circref_sg13g2_buck,buck.cir,ngspice,power,MIT,ihp_sg13g2,,op tran pss,10,6,10,2,2,1,0,3,0,0,0,0,0,0,2,0,0,0,psp103va/103.6,false,veriloga,Verilog-A model,small
 circref_sg13g2_chargepump,circref_sg13g2_chargepump,chargepump.cir,ngspice,power,MIT,ihp_sg13g2,,op tran,14,8,11,1,5,0,0,3,0,0,0,0,0,0,5,0,0,0,psp103va/103.6,false,veriloga,Verilog-A model,small
 circref_sg13g2_comparator,circref_sg13g2_comparator,comparator.cir,ngspice,comparator,MIT,ihp_sg13g2,,op tran,21,11,15,0,2,0,0,4,0,0,0,0,0,0,15,0,0,0,psp103va/103.6,false,veriloga,Verilog-A model,small
 circref_sg13g2_lcosc,circref_sg13g2_lcosc,lcosc.cir,ngspice,oscillator,MIT,ihp_sg13g2,,op tran,12,6,9,2,3,2,0,1,2,0,0,0,0,0,2,0,0,0,psp103va/103.6,false,veriloga,Verilog-A model,small
-circref_sg13g2_lna,circref_sg13g2_lna,lna.cir,ngspice,amplifier,MIT,ihp_sg13g2,,op ac tran,16,10,16,4,4,3,0,3,0,0,0,0,0,0,2,0,0,0,psp103va/103.6,false,veriloga,Verilog-A model,small
+circref_sg13g2_lna,circref_sg13g2_lna,lna.cir,ngspice,amplifier,MIT,ihp_sg13g2,,op ac tran pss,16,10,16,4,4,3,0,3,0,0,0,0,0,0,2,0,0,0,psp103va/103.6,false,veriloga,Verilog-A model,small
 circref_sg13g2_mixer,circref_sg13g2_mixer,mixer.cir,ngspice,mixer,MIT,ihp_sg13g2,,op tran,11,7,11,2,2,0,0,4,0,0,0,0,0,0,3,0,0,0,psp103va/103.6,false,veriloga,Verilog-A model,small
 circref_sg13g2_ota,circref_sg13g2_ota,ota.cir,ngspice,opamp,MIT,ihp_sg13g2,,op dc ac tran,15,9,12,1,2,0,0,3,1,0,0,0,0,0,8,0,0,0,psp103va/103.6,false,veriloga,Verilog-A model,small
 circref_sg13g2_vco,circref_sg13g2_vco,vco.cir,ngspice,oscillator,MIT,ihp_sg13g2,,op tran,33,19,21,0,6,0,0,2,1,0,0,0,0,0,24,0,0,0,psp103va/103.6,false,veriloga,Verilog-A model,small

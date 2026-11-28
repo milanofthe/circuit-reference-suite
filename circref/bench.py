@@ -102,6 +102,9 @@ def _simulate(ad: Adapter, c: Circuit, text: str, a: dict, deck: Path, keep: Pat
               timeout: float, memory_gb: float, env: dict, repeats: int) -> dict:
     """One analysis on one simulator: the record, the signals in keep/<k>.npz."""
     rawfile = deck.with_suffix(".raw")
+    lacking = ({"step"} & a.keys() | ({"pss"} if a["type"] == "pss" else set())) - set(ad.workflows)
+    if lacking:
+        return {"status": "unsupported", "message": f"{ad.name}: no {', '.join(sorted(lacking))}"}
     try:
         deck.write_bytes(ad.deck(c, text, a, rawfile.name).encode("latin-1"))
     except NotImplementedError as e:                    # an analysis the simulator lacks
@@ -139,7 +142,7 @@ def _simulate(ad: Adapter, c: Circuit, text: str, a: dict, deck: Path, keep: Pat
         signals = ad.read(rawfile, a)
     except Exception as e:
         return rec | {"status": "failed", "message": f"output: {type(e).__name__}: {e}"}
-    if a["type"] == "op":                               # one point: an axis of its own
+    if a["type"] == "op" and "step" not in a:           # one point: an axis of its own
         signals = {"op": np.zeros(1)} | {n: v[-1:] for n, v in signals.items() if n[:2] in ("v(", "i(")}
     np.savez_compressed(keep / f"{k}.npz", **signals)
     return rec | {"status": "ok", "points": len(next(iter(signals.values()), [])), "signals": len(signals)}

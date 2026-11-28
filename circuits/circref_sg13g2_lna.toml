@@ -12,6 +12,7 @@ analysis = [
     { type = "op" },
     { type = "ac", sweep = "dec", points = 200, start = 100000000.0, stop = 10000000000.0 },
     { type = "tran", step = 2e-12, stop = 1.5e-07 },
+    { type = "pss", period = 4.166666666666667e-10, harmonics = 5 },
 ]
 
 [variants]

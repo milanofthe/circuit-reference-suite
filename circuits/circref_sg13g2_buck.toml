@@ -10,6 +10,7 @@ outputs = [
 analysis = [
     { type = "op" },
     { type = "tran", step = 1e-09, stop = 3e-05 },
+    { type = "pss", period = 1e-07, harmonics = 10 },
 ]
 
 [variants]
