@@ -285,8 +285,9 @@ class Xyce(Adapter):
         plots = rawfile.read(path.read_bytes())
         if "vary" not in analysis:
             return plots[-1].signals
-        op = analysis["type"] == "op"
-        return stack([q for q in plots if ("operating point" in q.name.lower()) == op], analysis)
+        if analysis["type"] == "op":                     # a stepped .op: "DC transfer characteristic"
+            return stack(plots, analysis)
+        return stack([q for q in plots if "operating point" not in q.name.lower()], analysis)
 
 
 class Gnucap(Adapter):
