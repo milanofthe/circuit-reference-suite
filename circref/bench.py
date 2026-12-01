@@ -181,8 +181,10 @@ def run_circuit(path: Path, simulator: str, levels: list[str], work: Path, out: 
             # A body staged for translation keeps its OSDI loads; the translation maps a
             # Verilog-A model onto one built into the target or rejects it.
             translated = "translated" in base
-            netlist, osdi = stage(c.case, nl, dest, ad.osdi or translated, Compiler(out / "osdi"), ad.name)
-            ad.preload(netlist.parent, osdi if ad.osdi or not translated else [])
+            loads = ad.osdi or ad.verilog_a
+            compiler = None if ad.verilog_a else Compiler(out / "osdi")
+            netlist, osdi = stage(c.case, nl, dest, loads or translated, compiler, ad.name)
+            ad.preload(netlist.parent, osdi if loads or not translated else [])
             env = env | ad.threads(netlist.parent, threads)
         except (StageError, NotImplementedError) as e:
             return each({"status": "stage-failed", "message": str(e)})
