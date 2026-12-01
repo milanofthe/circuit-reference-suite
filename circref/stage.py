@@ -77,11 +77,12 @@ def module(spec: str) -> Path:
     return sims / sim / "current" / "modules" / f"{name}.so"
 
 
-def stage(case: Case, nl: Netlist, dest: Path, osdi: bool, compiler: Compiler,
+def stage(case: Case, nl: Netlist, dest: Path, osdi: bool, compiler: Compiler | None,
           simulator: str = "") -> tuple[Path, list[Path]]:
-    """The staged netlist, and the files to load before it: OSDI for device types the deck
-    uses without loading them, and the device modules of the ``simulator`` install its
-    model types need. ``osdi``: the simulator loads compiled Verilog-A."""
+    """The staged netlist, and the files to load before it: the Verilog-A models of device
+    types the deck uses without loading them, and the device modules of the ``simulator``
+    install its model types need. ``osdi``: the simulator loads Verilog-A models, compiled
+    to OSDI by ``compiler`` or, without one, as their staged source."""
     g = case.graphs[nl.file]
     if g.errors() or any(e.missing for e in g.edges):
         raise StageError("references not available in this repository")
@@ -101,7 +102,7 @@ def stage(case: Case, nl: Netlist, dest: Path, osdi: bool, compiler: Compiler,
         if e.ref.kind == "osdi":
             if not osdi:
                 raise StageError("Verilog-A model; this simulator does not load OSDI")
-            new = compiler.osdi(e.target, va)
+            new = compiler.osdi(e.target, va) if compiler else staged(dest, e.target)
         else:
             new = staged(dest, e.target)
             if Path(os.path.normpath(e.origin.parent / e.ref.target)) == e.target:

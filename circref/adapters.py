@@ -110,6 +110,7 @@ class Adapter:
     name: str
     dialects: tuple[str, ...]           # bodies read as written
     osdi: bool = False                  # loads Verilog-A compiled to OSDI
+    verilog_a: bool = False             # compiles Verilog-A itself: loads the source
     # workflows it runs beside op, dc, ac and tran: "vary" (a parameter sweep of an
     # analysis), "pss" (periodic steady state); circref/bench.py marks others unsupported
     workflows: tuple[str, ...] = ()
